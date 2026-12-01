@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "generado": "2026-11-25T00:42:51.149Z",
+ "generado": "2026-12-01T04:32:57.879Z",
  "total": 2612,
  "conteo": {
   "cg": 100,
@@ -235,5 +235,21 @@
    "n": 76,
    "sha": "49aac42b893bdb3c"
   }
- ]
+ ],
+ "mundo": [
+  {
+   "archivo": "cartillas.bin",
+   "tipo": "cartillas",
+   "n": 33,
+   "sha": "9bf3094f6d8f4696"
+  },
+  {
+   "archivo": "hospital.bin",
+   "tipo": "casos",
+   "n": 22,
+   "sha": "03f9c332658590dc"
+  }
+ ],
+ "cartillas": 43,
+ "casos": 26
 }

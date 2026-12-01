@@ -18,6 +18,14 @@ La app publicable está en la carpeta [`huella/`](../huella): se sube completa a
 - **Banco fuera del HTML**: las preguntas se cargan desde `banco/` y se guardan en IndexedDB; en localStorage solo queda el progreso. Agregar preguntas no cambia el enlace.
 - Edad opcional en el registro y exámenes de varios países en el objetivo.
 
+## Novedades v4: Mundo Huella
+- **Cartillas interactivas** (en *Temas*): 43 lecciones cortas tipo historias, al menos una por especialidad, con conceptos, tablas, algoritmos, mnemotecnias, perlas y trampas, y retos (verdadero o falso, opción única, ordenar pasos, emparejar, completar y tarjetas para voltear). Al terminar, Luna da estrellas y experiencia y ofrece practicar preguntas del tema. Cada tema del banco tiene además un *Repaso exprés*.
+- **Hospital virtual 2.0**: 26 pacientes en 7 áreas (Urgencias, Sala de partos, Pediatría, Trauma y cirugía, Toxicología, Cuidado intensivo y Consulta externa). Monitor en vivo con ECG, pletismografía y respiración; signos vitales que empeoran si no se actúa y mejoran con el manejo correcto; interrogatorio, examen físico, más de 50 paraclínicos con tiempo y costo en pesos, más de 90 tratamientos, ECG de 12 derivaciones, diagnóstico y destino. Informe final con puntaje, estrellas, acciones clave, decisiones dañinas, costo y perlas. Modo guiado, modo reto y *Turno de 3 pacientes*.
+- **Juegos**: Palabra del día (para compartir), Triage relámpago (Resolución 5596 de 2015), Diagnóstico en 5 pistas, Verdadero o falso en 60 segundos, Parejas y Ordena el algoritmo.
+- **Misión del día** en *Hoy*, **logros**, experiencia que sube el nivel de Luna y resultados para compartir por WhatsApp.
+- Versión gratuita: 10 cartillas, 4 pacientes y todos los juegos. Huella Completa desbloquea todo.
+- El contenido se escribe en archivos de texto simples (`build/content/`) y se compila con `build/hl/make_mundo.js`; las cartillas y casos premium viajan cifrados en `huella/banco/cartillas.bin` y `huella/banco/hospital.bin`.
+
 ## Funciones
 
 ### Atlas 3D con anatomía real
