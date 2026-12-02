@@ -57,6 +57,12 @@ La app publicable está en la carpeta [`huella/`](../huella): se sube completa a
 - **ECG de 12 derivaciones realistas** (modelo fisiológico por derivación, papel milimetrado, tira de ritmo): IAM inferior con cambios recíprocos, hiperpotasemia con T picudas y cardiotoxicidad por tricíclicos con QRS ancho.
 - **Monitor de signos vitales en vivo** en el Hospital virtual: ECG (II) con la morfología del caso, pletismografía, respiración y sonido opcional.
 
+## Novedades v5
+- **Contenido revisado con las guías vigentes (2020-2026)**: apendicitis con las escalas AIR y AAS (WSES 2020), cetoacidosis según el consenso internacional de 2024, ACV con tenecteplasa (AHA/ASA 2026), síndrome coronario agudo (ESC 2023 y ACC/AHA 2025), sepsis (Surviving Sepsis Campaign 2021), hemorragia posparto (OMS, FIGO e ICM 2025), atragantamiento (AHA 2025), xABCDE (ATLS 11.ª ed.), hipertensión (ACC/AHA 2025), quemaduras (ATLS y ABLS), litiasis (EAU), dengue (OPS 2022 y OMS 2025), anemia (OMS 2024) y tuberculosis (OMS 2022), entre otras.
+- Cada cartilla y cada caso muestran **la fuente** en la que se basan, y hay un botón **«Reportar un error»** (por WhatsApp) en preguntas, cartillas y casos.
+- **Hospital virtual**: pestaña de hipótesis (diagnóstico diferencial: el diagnóstico final se elige entre tus hipótesis), interconsultas a 15 servicios con respuesta del especialista, glosario al tocar los términos subrayados, pista del especialista, voz del paciente opcional y «Así lo haría un experto» en el informe.
+- **Atlas 3D de cuerpo completo** con modelos de [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy): esqueleto, músculos, corazón y vasos, sistema nervioso y sentidos, vísceras, sistema linfático y articulaciones (2 751 estructuras, el 96 % con nombre en español). Están en `huella/atlas/` y cada sistema se descarga al abrirlo.
+
 ## Requisitos
 - El motor 3D (three.js) se descarga de `cdn.jsdelivr.net` la primera vez: se necesita internet. Sin conexión se muestra la vista 3D básica anterior.
 - WebGL 2 y un navegador con `DecompressionStream` (Chrome 80+, Safari 16.4+, Firefox 113+).
@@ -65,5 +71,6 @@ La app publicable está en la carpeta [`huella/`](../huella): se sube completa a
 - Imágenes clínicas: Wikimedia Commons (James Heilman MD, Frank Gaillard, Jpogi, Bill Rhodes, Ashish j29, A. Fieß et al., M.-J. F. Agbayani y E. Gonzales, National Cancer Institute) con licencias CC BY, CC BY-SA o dominio público, indicadas junto a cada imagen.
 - Salas: [PeerJS](https://peerjs.com) (MIT) y brokers MQTT públicos.
 - Mallas anatómicas: **BodyParts3D**, © The Database Center for Life Science, licencia [CC BY-SA 2.1 Japón](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.es). Mitsuhashi N, et al. *BodyParts3D: 3D structure database for anatomical concepts.* Nucleic Acids Res. 2009;37:D782-5. Obtenidas de [Kevin-Mattheus-Moerman/BodyParts3D](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D); se simplificaron, recortaron y comprimieron. Las mallas adaptadas se comparten bajo la misma licencia.
+- Atlas de cuerpo completo: modelos de **Z-Anatomy** («Z-Anatomy - The libre 3D atlas of anatomy»), licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es), derivados de BodyParts3D; nombres en español del archivo TA2.csv del proyecto (traducción de Carlos Torres Villar). Se convirtieron, simplificaron y comprimieron para la web, y se excluyeron el riñón y el oído interno por provenir de modelos con licencia no comercial. Detalle en [`huella/atlas/LEEME-LICENCIA.txt`](../huella/atlas/LEEME-LICENCIA.txt).
 - [three.js](https://threejs.org) r169 y el decodificador de [meshoptimizer](https://github.com/zeux/meshoptimizer): licencia MIT.
 - Contenido educativo: no sustituye el juicio clínico, el estudio en cadáver ni la imagen diagnóstica real.
