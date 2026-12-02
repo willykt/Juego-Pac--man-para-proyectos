@@ -978,7 +978,7 @@ function a3Slerp(a,b,t){const T=A3.T;let d=Math.min(1,Math.max(-1,a.dot(b)));if(
 function a3AnyGhost(){return A3.xray||Object.values(A3.ghost).some(Boolean)||Object.values(A3.gop).some(x=>x<1)}
 function a3Render(){const v=A3.v;if(v.composer&&A3.hq&&!a3AnyGhost())v.composer.render();else v.renderer.render(v.scene,v.camera)}
 async function a3OpenModel(id){
-  const v=A3.v,T=A3.T;if(!A3M[id])id='corazon';const M=A3M[id];
+  const v=A3.v,T=A3.T;if(!A3M[id])id='corazon';const M=A3M[id];if(M.proc==='za'&&!M.ready){try{await a3ZaPrep(id)}catch(e){a3SetLoad(null);toast(e.message||'No se pudo cargar el modelo.');return}}
   A3.model=id;A3.sel=null;A3.region=null;A3.hover=null;A3.iso=null;A3.quiz=null;A3.flash=null;A3.vis={};A3.ghost={};A3.gvis={};A3.gop={};A3.open={};A3.explode=0;A3.cut=null;A3.search='';
   const pend=A3.pending;A3.pending=null;
   const tok=A3.tok=(A3.tok||0)+1;a3SetLoad('Preparando '+M.n.toLowerCase()+'…',.4);await new Promise(r=>setTimeout(r,20));if(tok!==A3.tok)return;
@@ -996,7 +996,7 @@ async function a3OpenModel(id){
     if(imp){mat=imp.clone();mat.side=T.DoubleSide;mat.userData={base:mat.color?mat.color.clone():null}}else{mat=a3Mat(A3_PTIS[k]||g[2],s,center);if(g[4]?.dc)mat.userData.dc=new T.Color(g[4].dc)}
     const m=new T.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;m.userData={k,gid:g[0],gname:g[1],home:new T.Vector3(),dir:geo.boundingSphere.center.clone().sub(center)};
     if(A3_TIS[g[2]]?.op||A3_TIS[A3_PTIS[k]]?.op)m.renderOrder=1;mg.add(m);v.meshes.push(m);v.byKey[k]=m}
-  for(const g of M.g)if(g[4]?.h)A3.gvis[g[0]]=false;
+  for(const g of M.g)if(g[4]?.h)A3.gvis[g[0]]=false;for(const k of M.hide||[])A3.vis[k]=false;
   v.root.add(mg);v.mg=mg;mg.updateMatrixWorld(true);
   v.floor.position.y=(box.min.y-center.y)*s-.01;v.key.target.position.set(0,0,0);
   // anclas de etiquetas y regiones
@@ -1117,7 +1117,7 @@ function a3PanelHTML(){
   <div class="card a3-card"><div class="row"><div class="eyebrow" style="margin:0">Estructuras · ${esc(M.n)}</div><small id="a3count">${v&&v.meshes?v.meshes.filter(m=>m.visible).length+' visibles':''}</small></div><input class="search a3-search" data-a3s placeholder="Buscar estructura…" value="${esc(A3.search)}" aria-label="Buscar estructura"><div id="a3tree" class="a3-tree">${a3TreeHTML()}</div><div class="actions section">${btn('Mostrar todo','a3-showall','subtle')}${btn('Restablecer modelo','a3-model:'+A3.model)}</div></div>
   <div class="card a3-card"><div class="eyebrow">Ponte a prueba</div><h3>Quiz anatómico 3D</h3><p class="muted">Señala estructuras en el modelo o identifica la que está resaltada. 10 rondas con las estructuras visibles.</p><div class="grid g2">${btn('Señalar','a3-quiz:point','primary','target')}${btn('Identificar','a3-quiz:name','','search')}</div><small>Mejor marca: señalar ${best[A3.model+':point']??'—'}${best[A3.model+':point']!==undefined?'%':''} · identificar ${best[A3.model+':name']??'—'}${best[A3.model+':name']!==undefined?'%':''}</small>${M.sp?.length?`<hr class="line">${btn('Practicar preguntas relacionadas','a3-practice','full subtle','practice')}`:''}</div>
   <div class="card a3-card"><h3>Importar modelo</h3><p class="muted">OBJ, STL o GLB/GLTF de hasta 40 MB. Se procesa en tu dispositivo, sin subirlo a internet.</p><label class="field">Archivo 3D<input id="a3file" type="file" accept=".obj,.stl,.glb,.gltf"></label></div>
-  <p class="muted a3-credit">Mallas anatómicas: BodyParts3D, © The Database Center for Life Science, licencia <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 2.1 Japón</a>; simplificadas para la web. Modelo de piel: ilustración tridimensional original. Material educativo, no sustituye el estudio en cadáver ni la imagen diagnóstica.</p>`;
+  <p class="muted a3-credit">Cuerpo completo: modelos de <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener noreferrer">Z-Anatomy</a>, licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, con nombres en español del proyecto; simplificados y convertidos para la web (sin riñón ni oído interno, que tienen licencias no comerciales). Mallas anatómicas: BodyParts3D, © The Database Center for Life Science, licencia <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 2.1 Japón</a>; simplificadas para la web. Modelo de piel: ilustración tridimensional original. Material educativo, no sustituye el estudio en cadáver ni la imagen diagnóstica.</p>`;
 }
 function atlasView(){
   if(A3.failed)return `<div class="notice">${esc(A3.err||'No se pudo iniciar el visor 3D.')} Se muestra la vista básica. ${btn('Reintentar','a3-retry')}</div>`+atlasLegacyView();
@@ -1595,6 +1595,38 @@ function hlAct(a,b){
 }
 function hlAtlasOK(k){return HL.premium||k==='corazon'}
 document.addEventListener('input',e=>{if(e.target.id==='hlRef'){const w=$('hlWa');if(w)w.href=hlWaUrl()}});
+
+// ===== Atlas 3D · cuerpo humano completo con modelos de Z-Anatomy =====
+// Modelos: Z-Anatomy (CC BY-SA 4.0), derivados de BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Se cargan bajo demanda desde atlas/*.glb.
+const ZA={idx:null};
+const ZA_SYS=[['esqueleto','Esqueleto completo','bone'],['musculos','Músculos del cuerpo','layers'],['cardiovascular','Corazón y vasos del cuerpo','heart'],['nervioso','Sistema nervioso y sentidos','brain'],['visceras','Vísceras','lung'],['linfatico','Sistema linfático','scan'],['articulaciones','Articulaciones y ligamentos','bone']];
+for(const [k,n,ic] of ZA_SYS)A3M['za-'+k]={n,s:'Cuerpo completo · Z-Anatomy',icon:ic,sp:[],v:[0,.12,1],zoom:1.3,g:[],lab:[],proc:'za',za:k};
+function zaTis(sys,en){const t=(en||'').toLowerCase(),R=(re,x)=>re.test(t)?x:null;
+  if(sys==='esqueleto')return R(/tooth|teeth|incisor|canine|molar/,'tooth')||R(/cartilage/,'cart')||'bone';
+  if(sys==='musculos')return R(/tendon|aponeuro|fascia|sheath|retinacul|bursa|ligament/,'cart')||'myo';
+  if(sys==='cardiovascular')return R(/leaflet|valve|cusp/,'valve')||R(/atrium|ventricle|papillary|heart|septum/,'myo')||R(/pulmonary trunk|pulmonary arter/,'pulmart')||R(/pulmonary vein/,'pulmvein')||R(/vein|venous|sinus|vena/,'vein')||'art';
+  if(sys==='nervioso')return R(/eye|eyeball|lens|cornea|retina|iris|sclera/,'eye')||R(/ventricle|cistern|aqueduct/,'csf')||R(/cerebell/,'cereb')||R(/spinal cord|medulla oblongata|pons|midbrain|brainstem/,'stem')||R(/nucleus|putamen|caudate|thalam|pallid|amygdal|hippocamp/,'nuc')||R(/nerve|plexus|ganglion|branch|ramus|rami|trunk|root/,'nerve')||R(/tract|fascicul|capsule|callosum|fornix|white matter|commissure/,'wm')||'cortex';
+  if(sys==='visceras')return R(/lung|lobe of/,'lung')||R(/trachea|bronch|larynx|glottis/,'airway')||R(/liver|hepatic/,'liver')||R(/spleen/,'spleen')||R(/stomach/,'stomach')||R(/colon|caecum|cecum|rectum|appendix|anal/,'colon')||R(/duoden|jejun|ileum|intestin/,'gut')||R(/gallbladder|bile|cystic duct/,'gb')||R(/pancrea/,'panc')||R(/bladder|ureter|urethra/,'bladder')||R(/oesophag|esophag|pharynx/,'esoph')||R(/thyroid|thymus|hypophysis|pituitary|gland|suprarenal|adrenal|pineal/,'gland')||R(/diaphragm/,'diaph')||R(/peritone|omentum|mesentery|fascia|ligament/,'fat')||R(/testis|ovary|uter|prostat|vagin|penis|scrot|tube/,'smooth')||'gut';
+  if(sys==='linfatico')return R(/spleen/,'spleen')||'gland';
+  if(sys==='articulaciones')return R(/disc|disk/,'disc')||'cart';
+  return 'imported'}
+async function zaIdx(){if(ZA.idx)return ZA.idx;const r=await fetch('atlas/za.json');if(!r.ok)throw Error('No se pudo descargar el índice del atlas. Revisa tu conexión.');return ZA.idx=await r.json()}
+async function a3ZaPrep(id){const M=A3M[id],sys=M.za;if(M.ready)return;await a3Engine();const T=A3.T,lbl='Descargando '+M.n.toLowerCase()+'…';
+  a3SetLoad(lbl,.1);const I=(await zaIdx()).sistemas[sys];if(!I)throw Error('Este sistema no está disponible.');
+  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const L=new GLTFLoader();L.setMeshoptDecoder(A3.mods.Meshopt);
+  let gl;try{gl=await L.loadAsync('atlas/'+I.archivo,e=>{const tot=e.total||I.bytes;if(tot)a3SetLoad(lbl,.1+.55*Math.min(1,e.loaded/tot))})}catch(e){throw Error('No se pudo descargar el modelo. Revisa tu conexión e inténtalo de nuevo.')}
+  a3SetLoad('Preparando '+M.n.toLowerCase()+'…',.7);gl.scene.updateMatrixWorld(true);const groups=new Map(),v=new T.Vector3(),cnt={},hide=[],HIDE=/fascia|fasciae|peritone|omentum|mesenter|bursa|tendon sheath|retinacul|dura mater|arachnoid|pia mater/i;
+  gl.scene.traverse(o=>{const m=/^z(\d+)$/.exec(o.name||'');if(!m)return;const i=+m[1],row=I.n[i];if(!row)return;let mesh=null;o.traverse(c=>{if(!mesh&&c.isMesh)mesh=c});if(!mesh)return;
+    const g0=mesh.geometry,p=g0.attributes.position,f=new Float32Array(p.count*3);
+    for(let j=0;j<p.count;j++){v.set(p.getX(j),p.getY(j),p.getZ(j)).applyMatrix4(mesh.matrixWorld);f[j*3]=v.x;f[j*3+1]=v.y;f[j*3+2]=v.z}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(f,3));if(g0.index)g.setIndex(new T.BufferAttribute(g0.index.array.slice(),1));
+    g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();g0.dispose();
+    const k='za_'+sys.slice(0,3)+i,[es,en,side,gi,la]=row,sd=side==='l'?' (izquierdo)':side==='r'?' (derecho)':'',tis=zaTis(sys,en);
+    A3.geos[k]=g;A3_PTIS[k]=tis;A3_TXT[k]=[(es||en||'Estructura')+sd,[en&&en!==es?'En inglés: '+en:'',la?'Latín: '+la:''].filter(Boolean).join(' · ')||'Estructura anatómica.',''];
+    if(!groups.has(gi))groups.set(gi,[]);groups.get(gi).push(k);cnt[tis]=(cnt[tis]||0)+1;if(HIDE.test(en||''))hide.push(k)});
+  const main=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]?.[0]||'imported';
+  M.g=[...groups.entries()].map(([gi,keys])=>['zg'+gi,(I.g[gi]||[])[0]||'Estructuras',main,keys]).sort((a,b)=>a[1].localeCompare(b[1],'es'));
+  M.hide=hide;M.s='Z-Anatomy · '+groups.size+' grupos · '+I.n.length+' estructuras';M.ready=true}
 
 // ===== Hospital virtual: catálogos compartidos (áreas, exámenes, paraclínicos y tratamientos) =====
 // Costos aproximados en pesos colombianos, solo para fines educativos.

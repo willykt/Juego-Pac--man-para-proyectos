@@ -1,0 +1,31 @@
+MODELOS 3D DEL CUERPO COMPLETO · ATLAS DE HUELLA
+=================================================
+
+Los archivos .glb y za.json de esta carpeta son una obra derivada del proyecto
+Z-Anatomy («Z-Anatomy - The libre 3D atlas of anatomy»):
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+
+Licencia: Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/deed.es
+Estos archivos se distribuyen bajo esa misma licencia.
+
+Atribuciones exigidas por Z-Anatomy:
+- «BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japón»
+  (modelo original: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html).
+- «Z-Anatomy - The libre 3D atlas of anatomy - CC BY-SA 4.0».
+- Modelos usados como referencia o adaptados por Z-Anatomy: «Brainder» y «White matter»
+  (University of Washington); «Cranial Nerves and Foramina» (University of Dundee, CAHID, CC BY 4.0).
+- Autores de Z-Anatomy: Kousaku Okubo (BodyParts3D), Gauthier Kervyn (diseño, 3D y anatomía),
+  Marcin Zielinski (complemento de Blender), Lluis Vinent (Unity); traducción al español
+  de las estructuras: Carlos Torres Villar.
+
+Cambios hechos para Huella:
+- Conversión del archivo de Blender a GLB por sistema (esqueleto, músculos, corazón y vasos,
+  sistema nervioso y sentidos, vísceras, sistema linfático, articulaciones y ligamentos).
+- Conversión de curvas (vasos y nervios) a mallas, simplificación de la geometría y
+  compresión con meshopt; se eliminaron etiquetas de texto, coordenadas UV y materiales.
+- Se EXCLUYERON el riñón y la pelvis renal y el oído interno, porque Z-Anatomy indica que
+  provienen de modelos con licencias no comerciales (CC BY-NC 4.0 y CC BY-NC-SA 4.0).
+- Los nombres en español, inglés y latín provienen del archivo TA2.csv de Z-Anatomy.
+
+Material educativo: no sustituye el estudio en cadáver ni la imagen diagnóstica.
