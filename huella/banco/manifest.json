@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "generado": "2026-12-02T04:14:27.790Z",
+ "generado": "2026-12-02T08:23:38.477Z",
  "total": 2612,
  "conteo": {
   "cg": 100,
@@ -247,7 +247,7 @@
    "archivo": "hospital.bin",
    "tipo": "casos",
    "n": 22,
-   "sha": "ec6da22b116074da"
+   "sha": "2670c891c1c10a79"
   }
  ],
  "cartillas": 43,
