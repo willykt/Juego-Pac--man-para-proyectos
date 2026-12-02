@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "generado": "2026-12-01T04:32:57.879Z",
+ "generado": "2026-12-02T04:14:27.790Z",
  "total": 2612,
  "conteo": {
   "cg": 100,
@@ -88,7 +88,7 @@
   {
    "archivo": "cg.bin",
    "n": 95,
-   "sha": "e7d1cd58a1c9da8a"
+   "sha": "71da51da04c8a9b8"
   },
   {
    "archivo": "cp.bin",
@@ -103,7 +103,7 @@
   {
    "archivo": "mi.bin",
    "n": 95,
-   "sha": "d91228307a14ee32"
+   "sha": "9e2cd724115f55db"
   },
   {
    "archivo": "or.bin",
@@ -138,7 +138,7 @@
   {
    "archivo": "ca.bin",
    "n": 75,
-   "sha": "ae6ecfe9ad04503c"
+   "sha": "bbb59f4e028d7fdc"
   },
   {
    "archivo": "in.bin",
@@ -163,7 +163,7 @@
   {
    "archivo": "en.bin",
    "n": 75,
-   "sha": "895b918da5c99ab1"
+   "sha": "212b3b3d8272db57"
   },
   {
    "archivo": "hm.bin",
@@ -178,7 +178,7 @@
   {
    "archivo": "ur.bin",
    "n": 75,
-   "sha": "b4d69df66ee1cc63"
+   "sha": "d714d8a6af083e03"
   },
   {
    "archivo": "re.bin",
@@ -208,7 +208,7 @@
   {
    "archivo": "ul.bin",
    "n": 75,
-   "sha": "7e03627b1be44179"
+   "sha": "76b23f3b55116131"
   },
   {
    "archivo": "ot.bin",
@@ -241,13 +241,13 @@
    "archivo": "cartillas.bin",
    "tipo": "cartillas",
    "n": 33,
-   "sha": "9bf3094f6d8f4696"
+   "sha": "74ae12d6df32b81e"
   },
   {
    "archivo": "hospital.bin",
    "tipo": "casos",
    "n": 22,
-   "sha": "03f9c332658590dc"
+   "sha": "ec6da22b116074da"
   }
  ],
  "cartillas": 43,
