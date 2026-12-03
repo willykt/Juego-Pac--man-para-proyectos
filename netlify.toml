@@ -1,0 +1,6 @@
+# Configuración de Netlify para Huella.
+# La app ya está lista en la carpeta huella/: no hay paso de compilación.
+# Este archivo tiene prioridad sobre lo que se escriba en la pantalla de Netlify.
+[build]
+  publish = "huella"
+  command = "echo 'Huella: archivos listos, sin compilación'"
