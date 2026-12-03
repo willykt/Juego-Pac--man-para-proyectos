@@ -1,6 +1,6 @@
 # Huella · Preparación para residencias médicas (antes Ruta R1)
 
-La app publicable está en la carpeta [`huella/`](../huella). Netlify la publica directamente desde GitHub (directorio de publicación `huella`, sin comando de compilación); también se puede subir arrastrando la carpeta en *Deploys*.
+La app publicable está en la carpeta [`huella/`](../huella) y está en línea en https://huella-r1.netlify.app. Netlify la publica directamente desde GitHub (directorio de publicación `huella`, sin comando de compilación); también se puede subir arrastrando la carpeta en *Deploys*.
 
 - `huella/index.html`: la app, con la portada, la Dra. Luna y la versión gratuita.
 - `huella/banco/`: el banco completo en paquetes cifrados (AES-GCM) y su índice `manifest.json`. Solo se abren con un código de acceso válido.
