@@ -12,3 +12,5 @@
   Cache-Control: public, max-age=604800
 /cartillas/*
   Cache-Control: public, max-age=86400
+/portada/*
+  Cache-Control: public, max-age=604800

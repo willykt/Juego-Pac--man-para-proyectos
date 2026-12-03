@@ -145,7 +145,7 @@
 .hl-kicker{display:inline-block;background:#ffe3ec;color:#b02a5c;font-weight:800;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
 .hl-hero h1{font-family:'Baloo 2',system-ui,sans-serif;font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.02;margin:14px 0 12px;letter-spacing:-.01em}
 .hl-hero h1 em{font-style:normal;color:var(--hlcar)}
-.hl-hero p{font-size:1.12rem;line-height:1.55;color:#4a5468;max-width:34em}
+.hl-hero-txt>p{font-size:1.12rem;line-height:1.55;color:#4a5468;max-width:34em}
 .hl-cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
 .hl-stats{display:flex;gap:26px;list-style:none;padding:0;margin:10px 0 0}.hl-stats b{display:block;font-family:'Baloo 2',system-ui,sans-serif;font-size:1.8rem;color:var(--hlcar);line-height:1}.hl-stats span{font-size:.85rem;color:#5b6478;font-weight:700}
 .hl-hero-art{position:relative;max-width:420px;justify-self:center;width:100%}
@@ -195,6 +195,171 @@
 .hl-final{display:flex;align-items:center;gap:24px;padding-top:40px;padding-bottom:20px}.hl-final .luna{width:200px;flex:none}
 @media(max-width:640px){.hl-final{flex-direction:column;text-align:center}.hl-final .luna{width:160px}}
 .hl-foot{padding-top:30px;padding-bottom:40px;color:#6b7385;font-size:.82rem;line-height:1.5}
+/* ===== Portada interactiva ===== */
+.hl-hero{grid-template-columns:minmax(0,1fr) minmax(0,500px);align-items:start;padding-top:34px}
+.hl-hero-txt{padding-top:18px}
+.hl-stats{flex-wrap:wrap;gap:14px 26px}
+.hl-hero-sim{position:relative;width:100%;max-width:500px;justify-self:center}
+.hl-sim-tag{display:flex;align-items:center;gap:6px;margin:0 0 6px 6px;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:1.08rem;color:var(--hlpink);transform:rotate(-1.5deg)}
+.hl-sim-tag svg{width:30px;height:24px;flex:none}
+.hl-sim{display:grid;gap:10px;background:#fffdf9;border:2px solid var(--hlink);border-radius:22px;padding:14px;box-shadow:6px 7px 0 #1f2a4422}
+.hl-sim-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hl-live{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#c43d4b}
+.hl-live i{width:9px;height:9px;border-radius:50%;background:#e5484d;animation:hlPulse 1.6s infinite}
+@keyframes hlPulse{0%{box-shadow:0 0 0 0 #e5484d88}70%{box-shadow:0 0 0 8px #e5484d00}100%{box-shadow:0 0 0 0 #e5484d00}}
+.hl-sim-tools{display:flex;align-items:center;gap:6px}
+.hl-clock{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:.84rem;background:#f2ece2;border-radius:999px;padding:4px 10px;white-space:nowrap}.hl-clock .icon{width:15px;height:15px}
+.hl-snd{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #e3dccf;background:#fff;color:#5b6478;cursor:pointer}
+.hl-snd svg{width:17px;height:17px}.hl-snd[aria-pressed=true]{border-color:#16834d;color:#16834d;background:#e9f7ef}
+.hl-sim-pt{display:flex;align-items:center;gap:10px}
+.hl-sim-pt img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--hlink);background:#dfe7ea;flex:none}
+.hl-sim-pt b{display:block;font-size:1.05rem}.hl-sim-pt small{color:#5b6478;font-weight:700}
+.hl-quote{margin:0;background:#f4f1ea;border-radius:4px 14px 14px 14px;padding:8px 12px;font-style:italic;color:#3a4458;line-height:1.4;font-size:.95rem}
+.hl-mon{display:grid;grid-template-columns:minmax(0,1fr) auto;background:#03110e;border-radius:14px;overflow:hidden;border:3px solid #24303a}
+.hl-mon canvas{display:block;width:100%;height:136px}
+.hl-vit{display:grid;align-content:center;gap:5px;padding:6px 12px 6px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:right;min-width:74px}
+.hl-vit p{margin:0;line-height:1}.hl-vit small{display:block;font-size:.6rem;font-weight:800;opacity:.85;font-family:Nunito,system-ui,sans-serif}.hl-vit b{font-size:1.25rem;font-weight:800}
+.hl-vit .g{color:#4cf08c}.hl-vit .r{color:#ff9a9a}.hl-vit .r b{font-size:.98rem}.hl-vit .c{color:#44d3f2}.hl-vit .y{color:#f3d54a}
+.hl-ecgp{border-radius:12px;overflow:hidden;border:1px solid #f3b4ab;animation:hlIn .5s both}
+.hl-ecgp canvas{display:block;width:100%;height:118px}
+.hl-sim-luna{display:flex;align-items:flex-start;gap:10px}
+.hl-sim-luna .luna{width:46px;flex:none}
+.hl-sim-luna .hl-bubble{flex:1;margin:0;font-size:.92rem;border-radius:4px 16px 16px 16px;box-shadow:2px 3px 0 #1f2a4414;animation:hlIn .35s both}
+.hl-sim-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hl-act{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:2px solid #e3dccf;background:#fff;font:inherit;font-weight:800;font-size:.9rem;line-height:1.2;color:var(--hlink);cursor:pointer;text-align:left;transition:transform .12s,border-color .12s}
+.hl-act .icon{width:20px;height:20px;flex:none;color:var(--hlcar)}
+.hl-act:hover:not([disabled]){border-color:var(--hlcar);transform:translateY(-2px)}
+.hl-act[disabled]{cursor:default}
+.hl-act.ok{border-color:#16834d;background:#e9f7ef}.hl-act.ok .icon{color:#16834d}
+.hl-act.bad{border-color:#c43d4b;background:#fdecee}.hl-act.bad .icon{color:#c43d4b}
+.hl-act:last-child{grid-column:1/-1;justify-content:center;background:var(--hlink);border-color:var(--hlink);color:#fff}
+.hl-act:last-child .icon{color:#ff9dbb}.hl-act:last-child:hover{border-color:var(--hlink)}
+.hl-sim-end{display:grid;justify-items:center;gap:8px;text-align:center;animation:hlIn .5s both}
+.hl-sim-end h3{margin:0;font-family:'Baloo 2',system-ui,sans-serif;font-size:1.55rem;line-height:1.1}
+.hl-stars{display:flex;gap:6px;font-size:2.3rem;line-height:1}
+.hl-stars i{font-style:normal;color:#e3dccf;transform:scale(.3);animation:hlStar .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*.18s + .1s)}
+.hl-stars i.on{color:#f5b301;text-shadow:0 2px 0 #c98f00}
+@keyframes hlStar{to{transform:scale(1)}}
+.hl-dtb{margin:0;color:#4a5468;line-height:1.4}
+.hl-notes{list-style:none;margin:0;padding:0;display:grid;gap:4px;width:100%;text-align:left;font-size:.88rem}
+.hl-notes li{position:relative;padding:6px 10px 6px 30px;border-radius:10px;line-height:1.35}
+.hl-notes li:before{position:absolute;left:10px;top:6px;font-weight:900}
+.hl-notes li.ok{background:#e9f7ef}.hl-notes li.ok:before{content:'✓';color:#16834d}
+.hl-notes li.bad{background:#fdecee}.hl-notes li.bad:before{content:'✗';color:#c43d4b}
+.hl-sim-3d{position:relative;display:block;width:100%;padding:0;margin-top:4px;border:2px solid var(--hlink);border-radius:16px;overflow:hidden;cursor:pointer;background:#0b1424;font:inherit;text-align:left;box-shadow:4px 5px 0 #1f2a4422}
+.hl-sim-3d img{display:block;width:100%;height:196px;object-fit:cover;object-position:50% 34%;transition:transform .4s}
+.hl-sim-3d:hover img{transform:scale(1.04)}
+@keyframes hlPlay{50%{transform:scale(1.08)}}
+.hl-s3-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:30px 14px 12px;background:linear-gradient(#0b142400,#0b1424e8 55%);color:#fff}.hl-s3-cap>span{display:grid;gap:2px}
+.hl-play{flex:none;width:44px;height:44px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23c2692a'/%3E%3C/svg%3E") 56% 50%/22px no-repeat;box-shadow:0 4px 12px #0006;animation:hlPlay 1.8s ease-in-out infinite}
+.hl-sim-3d b{font-size:1.02rem}.hl-sim-3d small{opacity:.88;font-weight:700}
+.hl-linkb{background:none;border:0;padding:4px;font:inherit;font-weight:800;color:var(--hlcar);text-decoration:underline;cursor:pointer}
+.hl-shake{animation:hlShake .4s}
+@keyframes hlShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes hlIn{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:820px){.hl-hero{grid-template-columns:1fr;padding-top:22px}.hl-hero-txt{padding-top:0}.hl-hero-sim{max-width:520px}.hl-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:380px){.hl-sim{padding:12px}.hl-act{font-size:.84rem;padding:9px 10px}.hl-vit b{font-size:1.1rem}}
+/* Recorrido por la app */
+.hl-tour-sec>h2,.hl-tour-sec>.hl-sub{text-align:center}
+.hl-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px auto 22px}
+.hl-tab{position:relative;overflow:hidden;flex:none;padding:8px 16px;border-radius:999px;border:2px solid var(--hlink);background:#fffdf9;color:var(--hlink);font:inherit;font-weight:800;cursor:pointer}
+.hl-tab.on{background:var(--hlink);color:#fff}
+.hl-tab i{position:absolute;left:0;bottom:0;width:0;height:3px;background:var(--hlpink)}
+.hl-tour.auto .hl-tab.on i{animation:hlTourBar 5.5s linear forwards}
+.hl-tour.paused .hl-tab.on i{animation-play-state:paused}
+@keyframes hlTourBar{to{width:100%}}
+.hl-tour-main{display:grid;grid-template-columns:auto minmax(0,420px);justify-content:center;align-items:center;gap:44px;perspective:1300px}
+.hl-phone{width:290px;padding:10px;border-radius:44px;background:#11151c;box-shadow:0 34px 60px -22px #1f2a4477,inset 0 0 0 2px #2b3240;transition:transform .25s ease-out;transform-style:preserve-3d}
+.hl-phone-scr{overflow:hidden;border-radius:35px;background:#fbf6ee}
+.hl-sb{position:relative;display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 22px;font-size:.72rem;color:#1f2a44}
+.hl-sb:after{content:'';position:absolute;left:50%;top:6px;width:70px;height:17px;margin-left:-35px;border-radius:10px;background:#11151c}
+.hl-sb span{display:flex;gap:3px;align-items:flex-end}.hl-sb i{width:3px;background:#1f2a44;border-radius:1px}.hl-sb i:nth-child(1){height:5px}.hl-sb i:nth-child(2){height:7px}.hl-sb i:nth-child(3){height:9px}
+.hl-shots{position:relative;aspect-ratio:600/1298}
+.hl-shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .45s,transform .45s}
+.hl-shots img.on{opacity:1;transform:none}
+.hl-tour-txt h3{margin:8px 0 6px;font-family:'Baloo 2',system-ui,sans-serif;font-size:1.7rem;line-height:1.1}
+.hl-tour-txt p{margin:0 0 6px;color:#4a5468;font-size:1.05rem;line-height:1.55}
+.hl-tour-txt .hl-b{margin-top:8px}
+@media(max-width:820px){.hl-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:6px -20px 18px;padding:2px 20px 6px;scrollbar-width:none}.hl-tabs::-webkit-scrollbar{display:none}.hl-tour-main{grid-template-columns:1fr;justify-items:center;gap:20px}.hl-phone{width:min(260px,72vw)}.hl-tour-txt{max-width:460px;width:100%}}
+/* Pregunta de muestra */
+.hl-sample-n{margin-left:auto;color:#8a91a1!important}
+.hl-left{justify-content:flex-start;margin-top:10px}
+/* Cartilla que se voltea */
+.hl-cart-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:34px;align-items:center}
+.hl-cart-sec .hl-sub{margin:-8px 0 4px;line-height:1.55}
+.hl-audio{position:relative;overflow:hidden}
+.hl-audio svg{width:18px;height:18px}
+.hl-audio:after{content:'';position:absolute;left:0;bottom:0;height:4px;width:var(--p,0%);background:var(--hlpink);transition:width .25s linear}
+.hl-audio.on{background:var(--hlcar);border-color:var(--hlcar)}
+.hl-flip{cursor:pointer;outline:none;perspective:1400px;-webkit-tap-highlight-color:transparent}
+.hl-flip-in{display:grid;transition:transform .7s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.hl-flip.on .hl-flip-in{transform:rotateY(180deg)}
+.hl-face{grid-area:1/1;display:flex;flex-direction:column;gap:6px;padding:20px;border:2px solid var(--hlink);border-radius:22px;box-shadow:6px 7px 0 #1f2a4422;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.hl-face.front{background:linear-gradient(180deg,#eef8f0,#fffdf9 58%)}
+.hl-face.back{background:linear-gradient(180deg,#fff1e4,#fffdf9 60%);transform:rotateY(180deg)}
+.hl-face .hl-kicker{align-self:flex-start}
+.hl-face h3{margin:4px 0;font-family:'Baloo 2',system-ui,sans-serif;font-size:1.35rem;line-height:1.15}
+.hl-face p{margin:0;color:#4a5468;line-height:1.5}
+.hl-face ol{margin:6px 0 0;padding-left:20px;display:grid;gap:8px;line-height:1.42}
+.hl-flip-src{font-size:.8rem;margin-top:6px!important}
+.hl-flip-hint{margin-top:auto;padding-top:8px;font-weight:800;color:var(--hlcar)}
+.hl-hose{display:block;width:100%;height:auto;max-height:126px;margin-bottom:2px}
+.hl-flip:focus-visible .hl-face{outline:3px solid var(--hlpink);outline-offset:3px}
+.hl-flip:hover .hl-face.front{box-shadow:8px 9px 0 #1f2a4426}
+@media(max-width:820px){.hl-cart-sec{grid-template-columns:1fr}}
+/* Planificador */
+.hl-planner{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#fffdf9;border:2px solid var(--hlink);border-radius:22px;box-shadow:6px 7px 0 #1f2a4422;overflow:hidden}
+.hl-pl-in{display:grid;align-content:start;gap:18px;padding:22px;background:linear-gradient(160deg,#ffe9f1,#fff4ea)}
+.hl-pl-out{display:grid;align-content:start;gap:12px;padding:22px}
+.hl-fld{display:grid;gap:8px;font-weight:800}
+.hl-fld b{color:var(--hlcar)}
+.hl-fld input[type=date]{font:inherit;font-weight:700;padding:10px 12px;border-radius:12px;border:2px solid var(--hlink);background:#fff;color:var(--hlink);width:100%;box-sizing:border-box}
+.hl-land input[type=range]{width:100%;accent-color:var(--hlcar);cursor:pointer}
+.hl-pl-luna{display:flex;gap:10px;align-items:center}.hl-pl-luna .luna{width:52px;flex:none}.hl-pl-luna p{margin:0;font-size:.92rem;color:#4a5468;line-height:1.45}
+.hl-pl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hl-pl-nums p{margin:0;padding:12px 8px;border-radius:14px;background:#f7f1e7;text-align:center}
+.hl-pl-nums b{display:block;font-family:'Baloo 2',system-ui,sans-serif;font-size:2.1rem;line-height:1;color:var(--hlcar)}
+.hl-pl-nums small{font-size:.8rem;font-weight:700;color:#5b6478}
+.hl-pl-bar{display:flex;height:34px;border-radius:999px;overflow:hidden;font-size:.78rem;font-weight:800;color:#fff}
+.hl-pl-bar span{display:grid;place-items:center;overflow:hidden;white-space:nowrap}
+.hl-p1{background:#2f7fd0}.hl-p2{background:var(--hlcar)}.hl-p3{background:var(--hlpink)}
+.hl-pl-msg{margin:0;line-height:1.5}
+.hl-pl-out .hl-b.big{justify-self:start}
+.hl-pl-note{color:#6b7385}
+@media(max-width:820px){.hl-planner{grid-template-columns:1fr}.hl-pl-out .hl-b.big{justify-self:stretch}}
+@media(max-width:420px){.hl-pl-nums b{font-size:1.7rem}}
+/* Niveles de Luna */
+.hl-lvl-sec{display:grid;grid-template-columns:260px minmax(0,1fr);gap:34px;align-items:center}
+.hl-lvl-art{width:240px;justify-self:center}
+.hl-lvl-art.pop .luna{animation:hlPop .45s}
+@keyframes hlPop{0%{transform:scale(.86) rotate(-3deg)}60%{transform:scale(1.05)}100%{transform:none}}
+.hl-lvl-card{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:4px 0 12px}
+.hl-lvl-card b{font-family:'Baloo 2',system-ui,sans-serif;font-size:1.9rem;line-height:1.1;color:var(--hlcar)}
+.hl-lvl-card small{font-weight:800;color:#5b6478}
+.hl-lvl-ticks{display:flex;justify-content:space-between;margin-top:4px}
+.hl-lvl-ticks button{display:grid;justify-items:center;gap:3px;width:3em;padding:4px 0;border:0;background:none;font:inherit;font-size:.74rem;font-weight:800;color:#8a91a1;cursor:pointer}
+.hl-lvl-ticks .luna{width:34px;opacity:.5;filter:grayscale(.7);transition:transform .2s,opacity .2s,filter .2s}
+.hl-lvl-ticks button.on{color:var(--hlcar)}.hl-lvl-ticks button.on .luna{opacity:1;filter:none;transform:scale(1.15)}
+@media(max-width:640px){.hl-lvl-sec{grid-template-columns:1fr;text-align:center}.hl-lvl-art{width:180px}.hl-lvl-card{justify-content:center}}
+/* Aparición al bajar y barra fija en el celular */
+.hl-anim .hl-rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.hl-anim .hl-rv.in{opacity:1;transform:none}
+.hl-sticky{display:none}
+@media(max-width:820px){.hl-land{padding-bottom:84px}.hl-sticky{display:flex;gap:8px;position:fixed;z-index:20;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:8px;border-radius:999px;background:#fffdf9f2;border:2px solid var(--hlink);box-shadow:0 10px 30px #1f2a4433;transform:translateY(150%);transition:transform .35s ease;backdrop-filter:blur(6px)}.hl-sticky.on{transform:none}.hl-sticky .hl-b{flex:1;padding:10px 12px;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.hl-live i{animation:none}.hl-stars i{animation:none;transform:none}.hl-flip-in,.hl-shots img,.hl-phone{transition:none}.hl-sim-end,.hl-ecgp,.hl-sim-luna .hl-bubble{animation:none}}
+/* Ajustes */
+.hl-hero h1{text-wrap:balance}.hl-hero h1 em{display:block}
+.hl-act[disabled]{opacity:1;color:var(--hlink)}
+.hl-act.ok span:after{content:' ✓';color:#16834d}.hl-act.bad span:after{content:' ✗';color:#c43d4b}
+@media(max-width:400px){.hl-live-x{display:none}}
+.hl-pl-leg{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.88rem;font-weight:800}
+.hl-pl-leg li{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}.hl-pl-leg i{width:12px;height:12px;border-radius:4px;flex:none}.hl-pl-leg small{color:#6b7385;font-weight:700}
+@media(max-width:520px){.hl-pl-bar{height:14px}.hl-pl-bar span{font-size:0}}
+.hl-pdfprev{display:inline-grid;justify-items:start;gap:10px;margin-top:22px;text-decoration:none;color:var(--hlink);font-weight:800;font-size:.85rem}
+.hl-pdfprev img{width:200px;height:auto;border-radius:6px;box-shadow:0 16px 32px -12px #1f2a4466,0 0 0 1px #e6dccb;transform:rotate(-3deg);transition:transform .25s}
+.hl-pdfprev:hover img{transform:rotate(0) scale(1.03)}
+@media(max-width:820px){.hl-pdfprev{display:none}}
+@media(prefers-reduced-motion:reduce){.hl-play{animation:none}}
 /* ===== Mundo Huella ===== */
 body.hx-on{overflow:hidden}
 #hx{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;animation:mdFade .22s ease}
@@ -320,7 +485,7 @@ body.hx-on{overflow:hidden}
 .ju-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .ju-wsub{text-align:center;margin:4px 0}
 .ju-board{display:grid;gap:6px;justify-content:center;margin:10px 0}.ju-row{display:flex;gap:6px;justify-content:center}.ju-row i{width:min(10.5vw,52px);height:min(10.5vw,52px);border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;font-size:min(6vw,24px);font-weight:900;font-style:normal;background:var(--paper)}.ju-row i.f{border-color:var(--ink);animation:mdPop .14s}
-.ju-row i.g,.ju-row i.y,.ju-row i.x{color:#fff;border-color:transparent;animation:mdFlip .5s both;animation-delay:var(--d)}.ju-row i.g{background:#3f9b55}.ju-row i.y{background:#d4a72c}.ju-row i.x{background:#8a94a3}
+.ju-row i.g,.ju-row i.y,.ju-row i.x{color:#fff;border-color:transparent}.ju-row i.fx{animation:mdFlip .5s both;animation-delay:var(--d)}.ju-row i.g{background:#3f9b55}.ju-row i.y{background:#d4a72c}.ju-row i.x{background:#8a94a3}
 .ju-kb{display:grid;gap:6px;margin-top:10px}.ju-kb div{display:flex;gap:4px;justify-content:center}.ju-k{flex:1;max-width:44px;height:52px;border-radius:9px;border:0;background:var(--line);color:var(--ink);font:inherit;font-weight:900;font-size:16px;cursor:pointer;padding:0}.ju-k.wide{max-width:74px;font-size:13px}.ju-k.g{background:#3f9b55;color:#fff}.ju-k.y{background:#d4a72c;color:#fff}.ju-k.x{background:#8a94a3;color:#fff}
 .ju-hintb{text-align:center;margin:6px 0}.ju-hintb p{background:var(--soft);border-radius:12px;padding:8px 12px;margin:0}.ju-msg{text-align:center;font-weight:900;color:var(--bad);margin:4px 0}
 /* Animaciones */
@@ -507,7 +672,7 @@ function go(p){if(!NAV.some(n=>n[0]===p)&&p!=='premium')return;page=p;listPage=0
 function action(raw){if(extraAction(raw))return;let [a,b,c]=raw.split(':');let s=state.active,q=current(),r=s&&q?ans(s,q):null;switch(a){case 'nav':go(b);break;case 'theme':if(!state.profile&&$('onboardForm'))collectProfile($('onboardForm'),profileDraft);state.settings.theme=state.settings.theme==='dark'?'light':'dark';save();render();break;case 'accent':if(!state.profile&&$('onboardForm'))collectProfile($('onboardForm'),profileDraft);state.settings.accent=b;save();render();break;case 'on-prev':collectProfile($('onboardForm'),profileDraft);onstep=Math.max(0,onstep-1);render();break;case 'daily':startSession(adaptive(Math.max(0,state.profile.goal-answeredToday())||state.profile.goal));break;case 'resume':go('practice');break;case 'quick':startSession(shuffled(poolFor([b])).slice(0,state.profile.goal));break;case 'single':{let item=qby(b);if(item?.status!=='active'){toast('Valida primero esta pregunta.');break}closeModal();startSession([item]);break};case 'toggle-specialties':{let f=$('practiceForm'),boxes=[...f.querySelectorAll('[name=specialties]')],v=boxes.some(x=>!x.checked);boxes.forEach(x=>x.checked=v);available();break}case 'choice':if(r&&!s.paused&&!r.committed&&!r.crossed.includes(+b)&&q.options[+b]){tick();if(state.active!==s)break;r.choice=+b;save();render()}break;case 'cross':if(r&&!s.paused&&!r.committed){let i=+b;r.crossed=r.crossed.includes(i)?r.crossed.filter(x=>x!==i):[...r.crossed,i];if(r.choice===i)r.choice=null;save();render()}break;case 'commit':if(r&&s.mode==='tutor'&&!s.paused&&!r.committed&&r.choice!==null){tick();if(state.active!==s)break;record(s,q,r);save();render();setTimeout(()=>document.querySelector('.explain')?.scrollIntoView({block:'start',behavior:'smooth'}),30)}break;case 'prev':case 'next':case 'jump':if(s&&!s.paused){tick();if(state.active!==s)break;s.index=clamp(a==='jump'?+b:s.index+(a==='prev'?-1:1),0,s.qids.length-1);save();render();window.scrollTo(0,0)}break;case 'pause':if(s){if(!s.paused)tick();if(state.active!==s)break;s.paused=!s.paused;s.lastTick=now();save();render()}break;case 'finish':if(s)dialog('Finalizar sesión',`${s.qids.length-Object.values(s.answers).filter(x=>x.choice!==null).length} preguntas sin responder. Las respuestas se registrarán y se mostrarán los resultados.`,()=>{tick();if(state.active)finishSession(true)},'Finalizar');break;case 'new-session':resultId=null;render();break;case 'mark':state.bookmarks=state.bookmarks.includes(b)?state.bookmarks.filter(id=>id!==b):[...state.bookmarks,b];save();render();break;case 'reason':{let at=state.attempts.find(x=>x.id===b);if(!at)break;at.reason=c;for(let sess of [...state.sessions,state.active].filter(Boolean)){let aa=sess.answers?.[at.qid];if(aa?.attempt===b)aa.reason=c}save();if(modalContext){modalContext.a.reason=c;let {q,a}=modalContext;openExplanation(q,a)}else render();toast('Motivo guardado.');break}case 'add-card':{let added=addCard(qby(b));save();render();toast(added?'Tarjeta agregada.':'La tarjeta ya existe o está incompleta.');break}case 'note':{let q=qby(b);if(!q)break;showModal('Nota personal',`<form id="noteForm" data-qid="${esc(b)}"><p>${esc(q.question)}</p><label class="field">Tu aprendizaje<textarea name="note">${esc(state.notes?.[b]||'')}</textarea></label><button class="btn primary full" type="submit">Guardar nota</button></form>`);break}case 'flip':reviewFlip=!reviewFlip;render();break;case 'rate':{let card=state.cards.find(x=>x.id===reviewCurrent);if(!card||!reviewFlip)break;let next=FSRS.next(card,+b),at=now();state.reviews.push({id:uid(),cardId:card.id,qid:card.qid,at,rating:+b,wasNew:card.state==='new',previous:{...card},next:{...next}});Object.assign(card,next);reviewCurrent=null;reviewFlip=false;save();render();toast('Próximo repaso: '+next.intervalLabel);break}case 'bulk':{let n=activeQuestions().filter(q=>q.specialty===b).filter(addCard).length;save();render();toast(n+' tarjetas agregadas.');break}case 'topic':topicView={id:b};render();window.scrollTo(0,0);break;case 'topics-back':topicView=null;render();break;case 'topic-practice':{let qs=activeQuestions().filter(q=>q.specialty===topicView.id),t=[...new Set(qs.map(q=>q.topic))].sort()[+b];startSession(shuffled(qs.filter(q=>q.topic===t)));break}case 'progress-tab':progressTab=b;listPage=0;render();break;case 'practice-errors':startSession(shuffled(activeQuestions().filter(q=>lastAttempt(q.id)?.correct===false)));break;case 'practice-marked':startSession(shuffled(activeQuestions().filter(q=>state.bookmarks.includes(q.id))));break;case 'attempt':{let x=state.attempts.find(a=>a.id===b);if(x&&qby(x.qid))openExplanation(qby(x.qid),{choice:x.choice,attempt:x.id,reason:x.reason});break}case 'result-q':{let h=state.sessions.find(x=>x.id===b),q=qby(c);if(h&&q)openExplanation(q,h.answers[c]||{choice:null});break}case 'open-result':resultId=b;go('practice');break;case 'inspect':inspect(qby(b));break;case 'inspect-reveal':{let q=qby(b);if(q)openExplanation(q,{choice:null});break}case 'zoom':{let q=qby(b);if(q)showModal('Visor clínico',`<figure class="clinical big">${clinicalSVG(q.image,c==='1')}<figcaption><span>${imgCredit(q.image)}</span></figcaption></figure>`);break}case 'choose-file':$('importFile')?.click();break;case 'cancel-import':preview=null;importRaw=null;render();break;case 'import-prev':importPage=Math.max(0,importPage-1);render();break;case 'import-next':importPage++;render();break;case 'do-import':doImport();break;case 'edit-draft':editDraft(qby(b));break;case 'delete-batch':{let batch=state.batches.find(x=>x.id===b);if(!batch)break;if(b==='seed'){toast('El banco Huella no se puede eliminar. Puedes suspender preguntas individuales.');break}let ids=new Set(state.questions.filter(q=>q.batch===b).map(q=>q.id));if(state.active?.qids.some(id=>ids.has(id))){toast('Finaliza primero la sesión que utiliza este lote.');break}dialog('Eliminar lote',`Se eliminarán ${ids.size} preguntas, sus tarjetas y marcas. Se conservará el historial de intentos, pero las preguntas eliminadas no podrán revisarse.`,()=>{let cards=new Set(state.cards.filter(c=>ids.has(c.qid)).map(c=>c.id));state.questions=state.questions.filter(q=>!ids.has(q.id));state.cards=state.cards.filter(c=>!ids.has(c.qid));state.reviews=state.reviews.filter(r=>!cards.has(r.cardId));state.bookmarks=state.bookmarks.filter(id=>!ids.has(id));for(let id of ids)delete state.notes[id];state.batches=state.batches.filter(x=>x.id!==b);save();render();toast('Lote eliminado.');},'Eliminar lote');break}case 'template':exportTable('Huella_Plantilla',[COLS], [['Instrucciones',[['Campo','Uso'],['correcta','A–E, 1–5 o texto exacto'],['explicacion','3–5 pasos separados por |'],['para_memorizar','1–3 datos separados por |'],['opcion_e','Opcional'],['analogia','Opcional'],['fuente','Referencia verificable'],['por_que_no_*','Completar los distractores incorrectos']]],['Especialidades',[['especialidad'],...SP.map(s=>[s[1]])]]]);break;case 'export-bank':{let own=state.questions.filter(q=>!hlIsBank(q.id));if(!own.length){toast('El banco Huella está protegido. Aquí se exportan solo las preguntas que tú importes.');break}exportTable('Huella_Mis_Preguntas',[COLS,...own.map(toRow)]);break}case 'export-errors':exportTable('Huella_Errores',[['fecha','especialidad','tema','pregunta','respuesta','correcta','motivo'],...state.attempts.filter(a=>!a.correct).map(a=>{let q=qby(a.qid);return [new Date(a.at).toISOString(),sp(q?.specialty||a.specialty)[1],q?.topic||a.topic,q?.question||'Eliminada',q?.options[a.choice],q?.options[q.correct],a.reason]})]);break;case 'export-progress':exportTable('Huella_Progreso',[['fecha','especialidad','tema','resultado','segundos','motivo'],...state.attempts.map(a=>[new Date(a.at).toISOString(),sp(a.specialty)[1],a.topic,a.correct?'Correcta':'Incorrecta',a.seconds,a.reason])]);break;case 'backup':save();download('Huella_Respaldo_'+dateKey()+'.json',JSON.stringify(hlPersist(),null,2),'application/json');break;case 'restore':$('restoreFile')?.click();break;case 'reset':dialog('Reiniciar progreso','Esta acción elimina sesiones, intentos, tarjetas, repasos, marcas y notas. Conserva el perfil y banco de preguntas. Exporta un respaldo primero si lo necesitas.',()=>{Object.assign(state,{sessions:[],attempts:[],cards:[],reviews:[],bookmarks:[],notes:{},active:null});resultId=null;save();render();toast('Progreso reiniciado.');},'Reiniciar');break;case 'global-search':go('bank');$('bankSearch')?.focus();break;case 'list-prev':listPage=Math.max(0,listPage-1);render();break;case 'list-next':listPage++;render();break;case 'close-modal':closeModal();break;case 'confirm-modal':{let cb=modalCallback;closeModal();cb?.();break}}}
 function available(){let f=$('practiceForm');if(!f)return;let d=new FormData(f);$('available').textContent=poolFor(d.getAll('specialties'),d.get('type')).length+' preguntas disponibles.'}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(b&&!b.disabled){e.preventDefault();action(b.dataset.act)}else if(e.target.matches('[data-overlay]'))closeModal()});
-document.addEventListener('submit',e=>{e.preventDefault();let f=e.target;if(extraForm(f))return;if(f.id==='onboardForm'){collectProfile(f,profileDraft);if(onstep===3){if(!profileDraft.specialties.length){toast('Selecciona al menos una especialidad.');return}state.profile=profileDraft;save();go('today')}else{onstep++;render()}}else if(f.id==='profileForm'){let p=collectProfile(f,{...state.profile});if(!p.specialties.length){toast('Selecciona al menos una especialidad.');return}state.profile=p;save();render();toast('Perfil actualizado.')}else if(f.id==='practiceForm'){let d=new FormData(f),qs=shuffled(poolFor(d.getAll('specialties'),d.get('type'))).slice(0,Number(d.get('count'))),mode=d.get('mode'),mins=+d.get('minutes')|| (mode==='exam'?Math.ceil(qs.length*1.5):0);startSession(qs,mode,mins)}else if(f.id==='mappingForm'){let d=new FormData(f);importMapping=importRaw[0].map((x,i)=>d.get('map'+i));let a=importMapping.filter(Boolean);if(new Set(a).size!==a.length){toast('Cada campo debe asignarse una sola vez.');return}preview=makePreview(importRaw.slice(1),importMapping);importPage=0;render()}else if(f.id==='noteForm'){state.notes=state.notes||{};state.notes[f.dataset.qid]=String(new FormData(f).get('note')).trim();save();closeModal();toast('Nota guardada.')}else if(f.id==='editDraftForm'){let q=qby(f.dataset.qid),d=new FormData(f),r=makePreview([COLS.map(c=>d.get(c))],COLS)[0];if(!r)return;r.reviewed=true;r.probable=false;let x=issues(r);Object.assign(q,r.q,{id:q.id,batch:q.batch,image:q.image,edited:hlIsBank(q.id)||undefined,status:x.errors.length||x.warnings.length?'draft':'active'});save();closeModal();render();toast(q.status==='active'?'Pregunta validada y activa.':'Guardada como borrador: '+[...x.errors,...x.warnings].join('; '))}});
+document.addEventListener('submit',e=>{e.preventDefault();let f=e.target;if(extraForm(f))return;if(f.id==='onboardForm'){collectProfile(f,profileDraft);if(onstep===3){if(!profileDraft.specialties.length){toast('Selecciona al menos una especialidad.');return}state.profile=profileDraft;save();go('today');hlAfterOnboard()}else{onstep++;render()}}else if(f.id==='profileForm'){let p=collectProfile(f,{...state.profile});if(!p.specialties.length){toast('Selecciona al menos una especialidad.');return}state.profile=p;save();render();toast('Perfil actualizado.')}else if(f.id==='practiceForm'){let d=new FormData(f),qs=shuffled(poolFor(d.getAll('specialties'),d.get('type'))).slice(0,Number(d.get('count'))),mode=d.get('mode'),mins=+d.get('minutes')|| (mode==='exam'?Math.ceil(qs.length*1.5):0);startSession(qs,mode,mins)}else if(f.id==='mappingForm'){let d=new FormData(f);importMapping=importRaw[0].map((x,i)=>d.get('map'+i));let a=importMapping.filter(Boolean);if(new Set(a).size!==a.length){toast('Cada campo debe asignarse una sola vez.');return}preview=makePreview(importRaw.slice(1),importMapping);importPage=0;render()}else if(f.id==='noteForm'){state.notes=state.notes||{};state.notes[f.dataset.qid]=String(new FormData(f).get('note')).trim();save();closeModal();toast('Nota guardada.')}else if(f.id==='editDraftForm'){let q=qby(f.dataset.qid),d=new FormData(f),r=makePreview([COLS.map(c=>d.get(c))],COLS)[0];if(!r)return;r.reviewed=true;r.probable=false;let x=issues(r);Object.assign(q,r.q,{id:q.id,batch:q.batch,image:q.image,edited:hlIsBank(q.id)||undefined,status:x.errors.length||x.warnings.length?'draft':'active'});save();closeModal();render();toast(q.status==='active'?'Pregunta validada y activa.':'Guardada como borrador: '+[...x.errors,...x.warnings].join('; '))}});
 document.addEventListener('change',async e=>{let t=e.target;if(t.id==='atlasFile'){await loadOBJ(t.files[0]);return}if(t.id==='a3file'){await a3Import(t.files[0]);t.value='';return}if(t.id==='importFile'){await loadFile(t.files[0]);return}if(t.id==='restoreFile'){try{let incoming=JSON.parse(await t.files[0].text());if(!restoreValid(incoming))throw Error('El respaldo no tiene una estructura válida.');dialog('Restaurar respaldo','Se reemplazará todo el progreso y el banco actuales por el contenido del respaldo.',()=>{state=incoming;hlNormalize();if(HL.premium)hlLoadPacks().then(n=>{if(n)render()});state.notes=state.notes||{};if(state.active)state.active.lastTick=now();save();resultId=null;go('today');toast('Respaldo restaurado.');},'Restaurar')}catch(err){toast(err.message)}return}if(t.id==='reviewFilter'){reviewFilter=t.value;reviewCurrent=null;reviewFlip=false;render();return}if(t.id==='bankFilter'){bankFilter=t.value;listPage=0;render();return}if(t.dataset.preview){let [i,k]=t.dataset.preview.split(':'),r=preview[+i];if(k==='topic'){r.q.topic=t.value;return}if(k==='selected'||k==='reviewed')r[k]=t.checked;else{r.q[k]=t.value;if(k==='specialty'){r.reviewed=true;r.confidence='segura';if(!r.q.topic)r.q.topic=guessTopic(t.value,r.q.case+' '+r.q.question)}}render();return}if(t.closest('#practiceForm'))available()});
 document.addEventListener('input',e=>{if(e.target.id==='bankSearch'){searchText=e.target.value;listPage=0;let qs=state.questions.filter(q=>(bankFilter==='all'||q.specialty===bankFilter)&&(!searchText||norm([q.case,q.question,q.topic,sp(q.specialty)[1],...q.options,...q.mem].join(' ')).includes(norm(searchText))));$('bankList').innerHTML=bankList(qs)}if(e.target.dataset.preview?.endsWith(':topic')){let [i]=e.target.dataset.preview.split(':');preview[+i].q.topic=e.target.value}});
 document.addEventListener('dragover',e=>{if(e.target.closest('#drop')){e.preventDefault();$('drop').classList.add('drag')}});document.addEventListener('dragleave',e=>{if(e.target.closest('#drop'))$('drop')?.classList.remove('drag')});document.addEventListener('drop',e=>{if(e.target.closest('#drop')){e.preventDefault();$('drop')?.classList.remove('drag');loadFile(e.dataTransfer.files[0])}});
@@ -1601,33 +1766,15 @@ function hlPremiumView(){
 const hlIncl=()=>[`${hlTotal()} casos clínicos con explicación paso a paso`,'Todas las preguntas nuevas que se agreguen','Simulacros completos y repaso espaciado','Atlas 3D completo con anatomía real','Todas las cartillas y los pacientes del Hospital virtual','Juegos, Arena y salas con amigos','Luna te acompaña hasta Especialista'];
 // ----- Portada -----
 function hlSampleQ(){return DEMO_Q.find(q=>q.topic==='Crup')||SEED.find(q=>q.id==='seed-09')||DEMO_Q[0]}
-function hlSampleHTML(){const q=hlSampleQ(),a=HL.sample;if(!q)return'';return `<div class="hl-sample"><div class="hl-sample-head"><span class="tag">${esc(sp(q.specialty)[1])}</span><small>${esc(q.topic)}</small></div><p>${esc(q.case)}</p><h3>${esc(q.question)}</h3><div class="hl-opts">${q.options.map((o,i)=>`<button type="button" class="hl-opt ${a==null?'':i===q.correct?'ok':i===a?'bad':'dim'}" data-act="hl-sample:${i}" ${a==null?'':'disabled'}><b>${'ABCDE'[i]}</b>${esc(o)}</button>`).join('')}</div>${a==null?'':`<div class="hl-sample-exp">${hlVerdictLuna(a===q.correct,q.id)}<p><b>La clave:</b> ${esc(q.key)}</p><ol>${q.steps.slice(0,3).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${q.mem[0]?`<p class="hl-pearl"><b>Para memorizar:</b> ${esc(q.mem[0])}</p>`:''}</div>`}</div>`}
-const HL_FEATS=[['practice','Casos clínicos explicados','Cada caso trae el dato clave, la explicación paso a paso y por qué no las otras opciones.'],['cards','Repaso espaciado','Tus errores vuelven como tarjetas justo antes de que los olvides.'],['clock','Simulacros cronometrados','Entrena con tiempo límite, como el día del examen.'],['brain','Atlas 3D real','Anatomía real en 3D para entender, no solo memorizar.'],['heart','Hospital virtual','Pacientes que empeoran si no actúas: interroga, examina, pide exámenes, trata y decide.'],['book','Cartillas interactivas','Cada tema en 5 minutos, con retos, mnemotecnias y algoritmos.'],['game','Juegos para aprender','Palabra del día, triage relámpago, diagnóstico en 5 pistas y más.'],['target','Salas con amigos','Compite con tus colegas en tiempo real con un código.']];
-function hlLandingHTML(){
-  const lv=LUNA_LEVELS,tot=Math.max(hlTotal(),1003);
-  return `<div class="hl-land">
-<header class="hl-top"><div class="hl-wrap">${hlLogo()}<nav><a href="#planes" class="hl-link">Planes</a><button type="button" class="hl-b ghost" data-act="hl-code">Tengo un código</button><button type="button" class="hl-b" data-act="hl-try">Probar gratis</button></nav></div></header>
-<section class="hl-hero hl-wrap"><div class="hl-hero-txt"><span class="hl-kicker">Preparación para residencias médicas</span><h1>Tu camino a la residencia, <em>paso a paso.</em></h1><p>Casos clínicos explicados, simulacros cronometrados y repaso inteligente, con la Dra. Luna a tu lado desde hoy hasta tu especialidad.</p><div class="hl-cta"><button type="button" class="hl-b big" data-act="hl-try">Probar gratis</button><a class="hl-b big ghost" href="#planes">Ver planes</a></div><ul class="hl-stats"><li><b>${tot}</b><span>casos clínicos</span></li><li><b>${Object.values(HL.man?.conteo||{}).filter(n=>n>0).length||29}</b><span>especialidades</span></li><li><b>3D</b><span>anatomía real</span></li></ul></div><div class="hl-hero-art"><div class="hl-bubble big">¡Hola! Soy la Dra. Luna. Te acompaño hasta tu residencia.</div>${lunaSVG({level:3})}</div></section>
-<section class="hl-exams hl-wrap"><p>Entrena con casos tipo examen de residencia</p><div class="hl-chips">${['Residencias en Colombia','ENARM · México','MIR · España','EUNACOM · Chile','Residencias · Argentina','Residentado · Perú','USMLE · pronto en inglés'].map(x=>`<span>${x}</span>`).join('')}</div></section>
-<section class="hl-wrap hl-sec"><h2>Todo lo que necesitas para pasar</h2><div class="hl-feats">${HL_FEATS.map(f=>`<div class="hl-feat"><span>${ico(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('')}</div></section>
-<section class="hl-wrap hl-sec hl-trybox"><div><h2>Pruébalo ahora</h2><p>Así se ve un caso en Huella. Responde y mira cómo te explica Luna.</p><ul class="hl-checks"><li>Lees el caso y encuentras el dato clave.</li><li>Entiendes por qué es la correcta y por qué no las otras.</li><li>Lo que fallas vuelve en tus repasos hasta que lo dominas.</li></ul></div><div id="hlSample">${hlSampleHTML()}</div></section>
-<section class="hl-wrap hl-sec"><h2>Sube de nivel con Luna</h2><p class="hl-sub">Ganas experiencia con cada caso. Luna cambia de atuendo contigo: de estudiante a especialista.</p><div class="hl-lvls big">${lv.map((x,i)=>`<div class="on">${lunaSVG({head:true,level:i})}<small>${x[0]}</small></div>`).join('')}</div></section>
-<section id="planes" class="hl-wrap hl-sec"><h2>Planes</h2><div class="hl-pricing">
-<div class="hl-pcard"><b>Gratis</b><span class="hl-price">$0</span><small>Para conocer Huella</small><ul class="hl-checks"><li>3 preguntas para probar (una por especialidad)</li><li>1 paciente del hospital 3D</li><li>1 cartilla y la Palabra del día</li><li>Atlas 3D: corazón</li></ul><button type="button" class="hl-b ghost" data-act="hl-try">Probar gratis</button></div>
-<div class="hl-pcard star"><span class="hl-ribbon">Recomendado</span><b>Fundador</b><span class="hl-price">${hlMoney(HL_CFG.fundador)}</span><small>Pago único · acceso de por vida${HL_CFG.cupos!=null?` · quedan ${HL_CFG.cupos} cupos`:' · cupos limitados'}</small><ul class="hl-checks"><li>${tot} casos clínicos y todos los que vengan</li><li>Simulacros ilimitados</li><li>Atlas 3D completo</li><li>Sin mensualidades</li></ul><button type="button" class="hl-b" data-act="hl-buy:fundador">Quiero ser fundador</button></div>
-<div class="hl-pcard"><b>Anual</b><span class="hl-price">${hlMoney(HL_CFG.anual)}</span><small>12 meses de acceso completo</small><ul class="hl-checks"><li>Todo el banco de casos</li><li>Actualizaciones incluidas</li><li>Atlas 3D completo</li><li>Ideal para una temporada de examen</li></ul><button type="button" class="hl-b ghost" data-act="hl-buy:anual">Elegir anual</button></div>
-</div></section>
-<section class="hl-wrap hl-sec"><h2>¿Cómo pago?</h2><div class="hl-how"><div><span>1</span><h3>Paga con Bre-B</h3><p>Desde Nequi o cualquier banco de Colombia, escaneando el QR o con la llave ${esc(HL_CFG.llave)}.</p></div><div><span>2</span><h3>Envía el comprobante</h3><p>Por WhatsApp, con un mensaje que ya incluye tu código de dispositivo.</p></div><div><span>3</span><h3>Activa tu código</h3><p>Te enviamos un código o un enlace. Lo pegas y listo: todo desbloqueado.</p></div></div></section>
-<section class="hl-wrap hl-sec hl-faq"><h2>Preguntas frecuentes</h2>${[['¿Sirve para mi examen?','Los casos cubren lo que se pregunta en los exámenes de residencia de Colombia y de otros países de habla hispana. Seguimos agregando especialidades y formatos.'],['¿Necesito crear una cuenta?','No. Tu progreso se guarda en tu navegador. Puedes exportar una copia de seguridad desde tu perfil.'],['¿Puedo usarlo en varios dispositivos?','Cada código se activa en un dispositivo. Si cambias de celular o borras los datos del navegador, escríbenos y te damos un código nuevo.'],['¿Qué pasa cuando agregan preguntas?','Te llegan solas: abre Huella y en tu plan toca “Buscar preguntas nuevas”.'],['¿Reemplaza a mis libros o a mi criterio clínico?','No. Huella es material de estudio: cada caso cita su fuente para que profundices.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</section>
-<section class="hl-wrap hl-final">${lunaSVG({mood:'cheer',level:6})}<div><h2>Tu residencia empieza hoy.</h2><p>Prueba gratis, sin tarjetas ni registros.</p><button type="button" class="hl-b big" data-act="hl-try">Empezar gratis</button></div></section>
-<footer class="hl-foot hl-wrap">Huella · Preparación para residencias médicas · Contenido educativo: no reemplaza el criterio clínico. Imágenes clínicas: Wikimedia Commons (licencias CC, con crédito en cada imagen). Anatomía 3D: BodyParts3D (CC BY-SA 2.1 JP).</footer>
-</div>`}
+function hlSampleQs(){if(HL.sqs)return HL.sqs;const out=[],sps=new Set(),f=hlSampleQ();if(f){out.push(f);sps.add(f.specialty)}for(const q of DEMO_Q){if(out.length>=3)break;if(!sps.has(q.specialty)&&q.options&&q.steps&&q.key){out.push(q);sps.add(q.specialty)}}return HL.sqs=out}
+function hlSampleHTML(){const qs=hlSampleQs(),k=(HL.si||0)%Math.max(1,qs.length),q=qs[k],a=HL.sample;if(!q)return'';const more=k<qs.length-1;return `<div class="hl-sample"><div class="hl-sample-head"><span class="tag">${esc(sp(q.specialty)[1])}</span><small>${esc(q.topic)}</small><small class="hl-sample-n">${k+1} de ${qs.length}</small></div><p>${esc(q.case)}</p><h3>${esc(q.question)}</h3><div class="hl-opts">${q.options.map((o,i)=>`<button type="button" class="hl-opt ${a==null?'':i===q.correct?'ok':i===a?'bad':'dim'}" data-act="hl-sample:${i}" ${a==null?'':'disabled'}><b>${'ABCDE'[i]}</b>${esc(o)}</button>`).join('')}</div>${a==null?'':`<div class="hl-sample-exp">${hlVerdictLuna(a===q.correct,q.id)}<p><b>La clave:</b> ${esc(q.key)}</p><ol>${q.steps.slice(0,3).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${q.mem[0]?`<p class="hl-pearl"><b>Para memorizar:</b> ${esc(q.mem[0])}</p>`:''}<div class="hl-row hl-left">${more?'<button type="button" class="hl-b ghost" data-act="hl-sample-next">Otra pregunta</button>':''}<button type="button" class="hl-b" data-act="hl-try">Quiero practicar más</button></div></div>`}</div>`}
 function hlLogo(){return `<div class="logo hl-logo"><div class="brand">${HL_PAW}</div><div>Huella<small>RESIDENCIAS MÉDICAS</small></div></div>`}
 const HL_PAW='<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8" fill="currentColor"/><ellipse cx="10" cy="6" rx="2.2" ry="2.9" fill="currentColor"/><ellipse cx="14.4" cy="6" rx="2.2" ry="2.9" fill="currentColor"/><ellipse cx="18.3" cy="10" rx="2.2" ry="2.8" fill="currentColor"/><path d="M12.2 11.2c-3.2 0-6.2 3.6-6.2 6.2 0 1.9 1.5 2.6 3 2.3 1.2-.2 2.1-.7 3.2-.7s2 .5 3.2.7c1.5.3 3-.4 3-2.3 0-2.6-3-6.2-6.2-6.2z" fill="currentColor"/></svg>';
-function renderLanding(){$('app').innerHTML=hlLandingHTML();document.title='Huella · Tu camino a la residencia médica'}
+function renderLanding(){$('app').innerHTML=hlLandingHTML();document.title='Huella · Tu camino a la residencia médica';hlLandInit()}
 const hlLandingFirst=()=>!HL_LS('huella.seen');
 function hlCopy(t,msg){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast(t));else toast(t)}
 function hlAct(a,b){
+  if(hlLandAct(a,b))return true;
   if(a==='hl-try'){HL_SET('huella.seen','1');window.scrollTo(0,0);render();return true}
   if(a==='hl-landing'){HL_SET('huella.seen',null);render();window.scrollTo(0,0);return true}
   if(a==='hl-code'){hlCodeModal();return true}
@@ -1653,6 +1800,174 @@ function hlFreeFilter(qs,mode){if(HL.premium)return qs;if(mode==='exam'){hlPaywa
   for(const q of qs){if(F.q.length>=HL_FREE_Q)break;if(seen.has(q.id)||sps.has(q.specialty))continue;F.q.push(q.id);F.sps.push(q.specialty);sps.add(q.specialty);seen.add(q.id);out.push(q)}
   if(!out.length){hlPaywall('free');return null}
   save();const n=hlFreeLeft();setTimeout(()=>toast(n?`Pregunta gratis · te quedan ${n} de ${HL_FREE_Q}`:'Esta es tu última pregunta gratis'),400);return out}
+
+// ===== Portada interactiva de Huella =====
+// Mini simulación con don Jorge (monitor en vivo), recorrido por la app con capturas reales,
+// cartilla que se voltea con la voz de Luna, planificador según la fecha del examen y niveles de Luna.
+const HL_SIM_ACTS=[['o2','Ponerle oxígeno','drop'],['ecg','Tomar un ECG','activity'],['trop','Pedir troponina y esperar','clock'],['asa','Aspirina masticada','pill'],['cath','Activar hemodinamia','heart']];
+function hlSimNew(){return {min:0,err:0,used:{},notes:[],ecg:false,asa:false,blk:false,done:false,fc:98,pas:146,pad:90,sat:95,fr:22,morph:'stemi',mood:'happy',msg:'Llegó don Jorge a urgencias. Tú decides: ¿qué haces primero?'}}
+const hlSim=()=>HL.sim||(HL.sim=hlSimNew());
+function hlSimDo(k){const s=hlSim();if(s.done||s.used[k])return;const say=(m,mood)=>{s.msg=m;s.mood=mood};
+  if(k==='ecg'){s.ecg=true;s.min+=5;s.used.ecg=1;s.notes.push([1,'ECG a los 5 minutos de su llegada.']);say('¡Muy bien! ST elevado en II, III y aVF, con descenso en I y aVL: infarto inferior con elevación del ST. ¡Hay que destapar!','cheer')}
+  else if(k==='asa'){s.asa=true;s.min+=3;s.fc-=4;s.used.asa=1;s.notes.push([1,'Aspirina masticada: reduce la mortalidad.']);say('Correcto: aspirina de 150 a 300 mg masticada. En la app también le das el inhibidor P2Y12 y la heparina.','cheer')}
+  else if(k==='o2'){s.min+=4;s.err++;s.used.o2=-1;s.notes.push([0,'Oxígeno sin hipoxemia: no aporta.']);say('Ojo: su SatO₂ es 95 %. En el infarto, el oxígeno solo se da si está por debajo de 90 %.','calm')}
+  else if(k==='trop'){s.min+=60;s.err++;s.fc+=6;s.used.trop=-1;s.notes.push([0,'Esperar la troponina retrasó la reperfusión 60 minutos.']);say('¡No esperes! Con el ST elevado, el ECG basta. Esperar la troponina le costó 60 minutos de músculo.','calm')}
+  else if(k==='cath'){
+    if(!s.ecg){if(!s.blk){s.blk=true;s.err++;s.notes.push([0,'Quisiste activar hemodinamia sin un ECG.'])}say('¿Con qué diagnóstico? Primero el ECG: debe estar listo en los primeros 10 minutos.','calm');hlSimPaint(true);return}
+    if(!s.asa){s.err++;s.notes.push([0,'Faltó la aspirina antes de llevarlo a hemodinamia.'])}
+    s.min+=45;s.used.cath=1;s.done=true;s.morph='normal';s.fc=82;s.pas=128;s.pad=80;s.sat=97;s.fr=16}
+  hlSimPaint()}
+const hlSimClock=s=>`${ico('clock')}<span>Minuto <b>${s.min}</b></span>`;
+const hlSndSVG=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${HL.simSnd?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`;
+function hlSimBody(){const s=hlSim();
+  if(s.done){const st=Math.max(1,3-s.err),ok=s.min<90;
+    return `<div class="hl-sim-end"><div class="hl-stars" role="img" aria-label="${st} de 3 estrellas">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="--i:${i}">★</i>`).join('')}</div><h3>¡Arteria abierta!</h3><p class="hl-dtb">Tiempo puerta-balón: <b>${s.min} min</b>. ${ok?'Dentro de la meta (menos de 90).':'Te pasaste de la meta de 90 minutos.'}</p><ul class="hl-notes">${s.notes.map(([g,t])=>`<li class="${g?'ok':'bad'}">${esc(t)}</li>`).join('')}</ul><button type="button" class="hl-sim-3d" data-act="hl-sim3d"><img src="portada/sala3d.webp" alt="Sala de reanimación en 3D con don Jorge en la camilla" width="780" height="744" loading="lazy"><span class="hl-s3-cap"><i class="hl-play" aria-hidden="true"></i><span><b>Atiéndelo completo en el hospital 3D</b><small>Gratis: lo interrogas, lo examinas y lo tratas</small></span></span></button><button type="button" class="hl-linkb" data-act="hl-sim-reset">Repetir el caso</button></div>`}
+  return `${s.ecg?'<div class="hl-ecgp"><canvas id="hlEcgP" role="img" aria-label="ECG: elevación del ST en II, III y aVF con descenso en I y aVL"></canvas></div>':''}<div class="hl-sim-luna">${lunaSVG({head:true,mood:s.mood,level:3})}<p class="hl-bubble" aria-live="polite">${esc(s.msg)}</p></div><div class="hl-sim-acts">${HL_SIM_ACTS.map(([k,t,ic])=>{const u=s.used[k];return `<button type="button" class="hl-act ${u>0?'ok':u<0?'bad':''}" data-act="hl-sim:${k}" ${u?'disabled':''}>${ico(ic)}<span>${t}</span></button>`}).join('')}</div>`}
+function hlSimHTML(){const s=hlSim();return `<div class="hl-sim" id="hlSim"><div class="hl-sim-head"><span class="hl-live"><i></i>En vivo<span class="hl-live-x"> · Urgencias</span></span><span class="hl-sim-tools"><span class="hl-clock" id="hlSimClock">${hlSimClock(s)}</span><button type="button" class="hl-snd" data-act="hl-sim-snd" aria-pressed="${!!HL.simSnd}" aria-label="Sonido del monitor">${hlSndSVG()}</button></span></div>
+<div class="hl-sim-pt"><img src="portada/jorge.webp" alt="" width="52" height="52"><div><b>Don Jorge, 58 años</b><small>Dolor en el pecho desde hace 1 hora</small></div></div>
+<p class="hl-quote">«Es como si me pusieran un peso encima del pecho… y me baja por el brazo izquierdo.»</p>
+<div class="hl-mon"><canvas id="hlMon" aria-hidden="true"></canvas><div class="hl-vit"><p class="g"><small>FC</small><b id="hlFC">${s.fc}</b></p><p class="r"><small>PA</small><b id="hlPA">${s.pas}/${s.pad}</b></p><p class="c"><small>SatO₂</small><b id="hlSat">${s.sat}</b></p><p class="y"><small>FR</small><b id="hlFR">${s.fr}</b></p></div></div>
+<div id="hlSimBody">${hlSimBody()}</div></div>`}
+function hlSimPaint(shake){const s=hlSim(),b=$('hlSimBody');if(!b)return;b.innerHTML=hlSimBody();
+  const set=(id,v)=>{const e=$(id);if(e)e.innerHTML=v};set('hlFC',s.fc);set('hlPA',s.pas+'/'+s.pad);set('hlSat',s.sat);set('hlFR',s.fr);set('hlSimClock',hlSimClock(s));
+  const cv=$('hlEcgP');if(cv)hlEcgPaper(cv);
+  if(shake){const m=b.querySelector('.hl-sim-luna');if(m)m.classList.add('hl-shake')}}
+// Monitor de la portada: ECG (DII), pletismografía y respiración, como el del hospital
+let HLM=null,hlAC=null;
+function hlBeep(sat){if(!HL.simSnd)return;try{hlAC=hlAC||new (window.AudioContext||window.webkitAudioContext)();const o=hlAC.createOscillator(),g=hlAC.createGain(),t=hlAC.currentTime;o.type='sine';o.frequency.value=380+Math.max(0,sat-80)*22;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(hlAC.destination);o.start(t);o.stop(t+.14)}catch(e){}}
+function hlMonStart(){const cv=$('hlMon');if(!cv)return;if(HLM&&HLM.cv===cv)return;const h=HLM={cv,x:0,prev:null,t:0,tLast:null,beats:[-.5],nb:.15,num:0,vis:true};
+  if(window.IntersectionObserver){h.io=new IntersectionObserver(es=>{h.vis=es[es.length-1].isIntersecting});h.io.observe(cv)}requestAnimationFrame(hlMonLoop)}
+function hlMonLoop(now){const h=HLM;if(!h)return;if(!h.cv.isConnected){if(h.io)h.io.disconnect();HLM=null;return}requestAnimationFrame(hlMonLoop);if(!h.vis||document.hidden){h.tLast=null;return}
+  const s=hlSim(),cv=h.cv,dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight,c=cv.getContext('2d');if(!W||!H)return;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#03110e';c.fillRect(0,0,W,H);h.x=0;h.prev=null}
+  now/=1000;const dt=Math.min(.1,h.tLast===null?0:now-h.tLast);h.tLast=now;
+  const M=Object.assign({},ECG_MORPH[s.morph]||ECG_MORPH.normal,{hr:s.fc}),speed=W/4,rr=60/M.hr,n=Math.max(1,Math.round(dt*240)),step=dt/n;
+  const bands=[[H*.36,H*.24,'#4cf08c'],[H*.72,H*.12,'#44d3f2'],[H*.93,H*.05,'#f3d54a']];c.lineJoin='round';
+  for(let k=0;k<n;k++){h.t+=step;const t=h.t;
+    if(t>=h.nb){h.beats.push(h.nb);if(h.beats.length>4)h.beats.shift();h.nb+=rr*(1+(Math.random()-.5)*.04);if(HL.simSnd)setTimeout(()=>hlBeep(s.sat),235)}
+    let e=0,pl=0;for(const b of h.beats){e+=ecgBeat(t-b,'II',M);const q=t-b-.26;pl+=q>-.1&&q<1?(ecgG(q,.13,.06)+.42*ecgG(q,.34,.07)):0}
+    e+=(Math.random()-.5)*.02;h.rp=(h.rp||0)+step*2*Math.PI*(s.fr/60);const vals=[e,pl-.45,Math.sin(h.rp)],nx=h.x+speed*step;
+    c.shadowBlur=0;c.fillStyle='#03110e';c.fillRect(nx+1,0,16,H);c.strokeStyle='#0d2a22';c.lineWidth=1;c.beginPath();for(let gx=Math.ceil((nx+1)/24)*24;gx<nx+17;gx+=24){c.moveTo(gx,0);c.lineTo(gx,H)}c.stroke();c.lineWidth=1.8;c.shadowBlur=5;
+    if(h.prev&&nx>h.x)vals.forEach((v,i)=>{const [b0,sc,col]=bands[i];c.strokeStyle=col;c.shadowColor=col;c.beginPath();c.moveTo(h.x,b0-h.prev[i]*sc);c.lineTo(nx,b0-v*sc);c.stroke()});
+    h.prev=vals;h.x=nx;if(h.x>W){h.x=0;h.prev=null}}
+  c.shadowBlur=0;if(now-h.num>2){h.num=now;const a=$('hlFC'),b=$('hlSat');if(a)a.textContent=Math.round(s.fc+(Math.random()-.5)*3);if(b)b.textContent=Math.min(100,Math.round(s.sat)-(Math.random()<.3?1:0))}}
+// ECG de 12 derivaciones (las que importan) en papel milimetrado
+function hlEcgPaper(cv){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+  c.fillStyle='#fff7f5';c.fillRect(0,0,W,H);const g=W/60;
+  for(let i=0;i*g<=W+1;i++){c.strokeStyle=i%5?'#fbe0dc':'#f3b4ab';c.lineWidth=i%5?.6:1;c.beginPath();c.moveTo(i*g,0);c.lineTo(i*g,H);c.stroke()}
+  for(let i=0;i*g<=H+1;i++){c.strokeStyle=i%5?'#fbe0dc':'#f3b4ab';c.lineWidth=i%5?.6:1;c.beginPath();c.moveTo(0,i*g);c.lineTo(W,i*g);c.stroke()}
+  const M=Object.assign({},ECG_MORPH.stemi,{hr:98}),rr=60/98,cw=W/3,ch=H/2;
+  [['II',1],['III',1],['aVF',1],['I',-1],['aVL',-1]].forEach(([L,d],k)=>{const x0=(k%3)*cw,y0=Math.floor(k/3)*ch,base=y0+ch*.62,amp=ch*.4;
+    c.strokeStyle='#1d2b2a';c.lineWidth=1.5;c.lineJoin='round';c.beginPath();
+    for(let px=0;px<=cw-10;px++){const t=px/(cw-10)*1.25-.12,v=ecgBeat(t,L,M)+ecgBeat(t-rr,L,M)+ecgBeat(t+rr,L,M),y=base-v*amp;px?c.lineTo(x0+5+px,y):c.moveTo(x0+5+px,y)}c.stroke();
+    c.font='800 11px Nunito,system-ui,sans-serif';c.fillStyle=d>0?'#c43d4b':'#2a62c9';c.fillText(L+(d>0?' · ST ↑':' · ST ↓'),x0+6,y0+13)});
+  const fs=Math.max(9,Math.min(12,cw/10.5));(cw<150?['Cara inferior','→ coronaria','derecha']:['Cara inferior','→ coronaria derecha']).forEach((l,i)=>{c.font=(i?'700 ':'800 ')+fs+'px Nunito,system-ui,sans-serif';c.fillStyle=i?'#5b6478':'#1f2a44';c.fillText(l,2*cw+8,ch+ch*.36+i*(fs+4))})}
+// Recorrido por la app
+const HL_TOUR=[
+  ['hoy','Hoy','Tu plan de cada día','Abres Huella y ya sabes qué hacer: la misión del día, tus repasos pendientes y tu avance con Luna.',['Misión diaria con experiencia extra','Repaso espaciado de lo que fallas','Tu nivel y tu racha con Luna']],
+  ['explica','Casos','Casos explicados de verdad','Cada caso trae el dato clave resaltado, la explicación paso a paso y por qué no son las otras opciones.',['{tot} casos en {sps} especialidades','Cada caso cita su guía o su fuente','Simulacros cronometrados como el examen']],
+  ['hospital','Hospital 3D','Pacientes que te responden','Interrogas, examinas, pides paraclínicos y tratas. El monitor reacciona a cada decisión que tomas.',['{pac} pacientes de urgencias, consulta, partos y UCI','Don Jorge ya te habla en 3D','Al final, tu desempeño y lo que te faltó']],
+  ['cartilla','Cartillas','Cartillas para no olvidar','Lo esencial de cada tema en tarjetas cortas, con preguntas rápidas para fijarlo.',['{car} cartillas de los temas que más preguntan','Trampas del examen, perlas y mnemotecnias','La del infarto, con la voz de Luna y en PDF']],
+  ['atlas','Atlas 3D','Anatomía real en 3D','Modelos anatómicos reales que giras, cortas y aíslas, con su correlación clínica.',['El corazón, gratis para probar','Ponte a prueba con las estructuras','Funciona en tu celular']],
+  ['palabra','Juegos','Repasa jugando','La Palabra del día y retos con tus amigos para repasar casi sin darte cuenta.',['Un término médico nuevo cada día','Salas con amigos en tiempo real','Ganas experiencia y subes de nivel']]];
+function hlTourTxt(i){const t=HL_TOUR[i],sub=x=>x.replace('{tot}',hlLandTot().toLocaleString('es-CO')).replace('{sps}',hlLandSps()).replace('{pac}',MD_CASE_IDX.length).replace('{car}',MD_CART_IDX.length);
+  return `<span class="hl-kicker">${t[1]}</span><h3>${t[2]}</h3><p>${t[3]}</p><ul class="hl-checks">${t[4].map(x=>`<li>${esc(sub(x))}</li>`).join('')}</ul><button type="button" class="hl-b" data-act="hl-try">Probar gratis</button>`}
+function hlTourHTML(){const i=HL.tour||0;return `<div class="hl-tour auto" id="hlTour"><div class="hl-tabs" role="tablist" aria-label="Partes de la app">${HL_TOUR.map((t,k)=>`<button type="button" role="tab" class="hl-tab ${k===i?'on':''}" data-act="hl-tour:${k}" aria-selected="${k===i}">${t[1]}<i></i></button>`).join('')}</div>
+<div class="hl-tour-main"><div class="hl-phone"><div class="hl-phone-scr"><div class="hl-sb"><b>9:41</b><span><i></i><i></i><i></i></span></div><div class="hl-shots">${HL_TOUR.map((t,k)=>`<img src="portada/${t[0]}.webp" alt="Captura de Huella: ${esc(t[2])}" width="600" height="1298" loading="lazy" class="${k===i?'on':''}">`).join('')}</div></div></div><div class="hl-tour-txt" id="hlTourTxt" aria-live="polite">${hlTourTxt(i)}</div></div></div>`}
+function hlTourGo(i,auto){const tour=$('hlTour');if(!tour)return;HL.tour=i;if(!auto)tour.classList.remove('auto');
+  const tabs=tour.querySelectorAll('.hl-tab');tabs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+  tour.querySelectorAll('.hl-shots img').forEach((im,k)=>im.classList.toggle('on',k===i));const tx=$('hlTourTxt');if(tx)tx.innerHTML=hlTourTxt(i);
+  const bar=tour.querySelector('.hl-tabs'),tb=tabs[i];if(bar&&tb&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:tb.offsetLeft-bar.clientWidth/2+tb.clientWidth/2,behavior:'smooth'})}
+// Cartilla que se voltea, con la voz de Luna
+const HL_HOSE=`<svg class="hl-hose" viewBox="0 0 260 112" aria-hidden="true"><rect x="4" y="76" width="252" height="32" rx="14" fill="#ecd9bd"/><g stroke-linecap="round" fill="none" stroke-width="3"><path d="M16 78c-2-12 2-20 6-26M28 78c0-14 4-22 10-28M40 78c-1-12-5-20-10-24M52 78c1-14 5-20 11-25M64 78c0-10-3-18-8-22M76 78c1-12 4-18 9-22M88 78c-1-10-4-16-9-20M100 78c0-12 3-18 8-21" stroke="#3a9d5d"/><path d="M164 78c0-8 3-12 8-12M176 78c-1-6-4-9-9-9M190 78c1-7 4-10 9-9M202 78c0-6-3-8-8-8M216 78c1-6 4-8 9-7M230 78c-1-5-4-7-8-6M244 78c1-6 3-7 7-6" stroke="#c9a45c"/></g><path d="M2 32C40 28 72 46 110 45C122 44.6 142 44 156 43.6" stroke="#2f7fd0" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M156 43.6C190 42 222 32 258 36" stroke="#b9d3f1" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="138" cy="44" r="12" fill="#c43d4b"/><circle cx="133" cy="40" r="3.5" fill="#ef8a95"/><g fill="#4aa3ff"><path d="M40 52c3 5 4 7 4 9a4 4 0 0 1-8 0c0-2 1-4 4-9z"/><path d="M64 56c3 5 4 7 4 9a4 4 0 0 1-8 0c0-2 1-4 4-9z"/><path d="M88 58c3 5 4 7 4 9a4 4 0 0 1-8 0c0-2 1-4 4-9z"/></g><text x="138" y="19" text-anchor="middle" font-size="11" font-weight="800" fill="#c43d4b">coágulo</text><path d="M138 23v7" stroke="#c43d4b" stroke-width="2" stroke-linecap="round"/><text x="210" y="100" text-anchor="middle" font-size="10" font-weight="800" fill="#8a6a2c">se seca</text><text x="58" y="100" text-anchor="middle" font-size="10" font-weight="800" fill="#2f7a48">bien regado</text></svg>`;
+function hlFlipHTML(){return `<div class="hl-flip" id="hlFlip" role="button" tabindex="0" aria-pressed="false" data-act="hl-flip" aria-label="Tarjeta de la cartilla del infarto. Toca para voltearla."><div class="hl-flip-in">
+<div class="hl-face front">${HL_HOSE}<span class="hl-kicker">La idea en una frase</span><h3>El corazón es un jardín y las coronarias son las mangueras que lo riegan.</h3><p>En el infarto, un coágulo tapa una manguera y el pedazo de jardín que ella regaba se empieza a secar. Cada minuto se seca un poco más: por eso hay que <b>destapar rápido</b>.</p><small class="hl-flip-hint">↻ Toca para voltearla</small></div>
+<div class="hl-face back"><span class="hl-kicker">Lo que más preguntan</span><ol><li><b>ECG en los primeros 10 minutos</b> desde que llega.</li><li><b>No esperes la troponina:</b> el ECG define la reperfusión.</li><li><b>Angioplastia</b> si se logra en menos de 120 minutos; si no, <b>fibrinólisis</b> en los primeros 10 minutos.</li><li>«<b>A</b> <b>P</b>edro <b>H</b>ay que <b>D</b>estaparlo»: <b>A</b>spirina, <b>P</b>2Y12, <b>H</b>eparina y <b>D</b>estapar.</li></ol><p class="hl-flip-src">Basado en la guía ESC 2023 y la guía ACC/AHA 2025.</p><small class="hl-flip-hint">↻ Toca para volver</small></div></div></div>`}
+let hlAud=null;
+function hlAudUI(on){const b=$('hlAudioBtn');if(!b)return;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const t=b.querySelector('span');if(t)t.textContent=on?'Pausar a Luna':'Escuchar a Luna · 52 s'}
+function hlAudio(){if(!hlAud){hlAud=new Audio('voz/cartillas/c-sca.mp3');hlAud.preload='none';
+    hlAud.addEventListener('timeupdate',()=>{const b=$('hlAudioBtn');if(b&&hlAud.duration)b.style.setProperty('--p',(hlAud.currentTime/hlAud.duration*100).toFixed(1)+'%')});
+    hlAud.addEventListener('play',()=>hlAudUI(true));hlAud.addEventListener('pause',()=>hlAudUI(false));hlAud.addEventListener('ended',()=>{hlAudUI(false);const b=$('hlAudioBtn');if(b)b.style.setProperty('--p','0%')})}
+  if(hlAud.paused)hlAud.play().catch(()=>toast('No se pudo reproducir el audio. Revisa tu conexión.'));else hlAud.pause()}
+const hlAudStop=()=>{if(hlAud&&!hlAud.paused)hlAud.pause()};
+// Planificador según la fecha del examen
+const hlISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function hlPl(){if(!HL.pl){const d=new Date();d.setDate(d.getDate()+150);HL.pl={exam:hlISO(d),h:3}}return HL.pl}
+function hlPlanCalc(){const P=hlPl(),t=new Date();t.setHours(0,0,0,0);if(!P.exam)return null;const ex=new Date(P.exam+'T00:00:00'),days=Math.round((ex-t)/864e5);if(isNaN(days))return null;
+  const tot=hlLandTot(),sd=Math.max(1,Math.round(days*6/7)),need=Math.ceil(tot/(sd*.8)),cap=P.h*12,goal=need<=cap?Math.max(10,Math.ceil(need/5)*5):Math.max(10,Math.floor(cap/5)*5);
+  const at=k=>{const d=new Date(t);d.setDate(d.getDate()+Math.round(days*k));return d};
+  return {days,goal,cards:Math.max(5,Math.min(40,Math.round(goal/3))),cov:Math.min(100,Math.round(goal*sd*.8/tot*100)),d1:at(.6),d2:at(.85),ex}}
+function hlPlanOut(){const r=hlPlanCalc(),P=hlPl();if(!r)return '<p class="hl-pl-msg">Elige la fecha de tu examen y Luna arma tu plan.</p>';if(r.days<1)return '<p class="hl-pl-msg">Elige una fecha que todavía no haya pasado.</p>';
+  const f=d=>d.toLocaleDateString('es-CO',{day:'numeric',month:'short'}),hh=P.h+(P.h>1?' horas':' hora');
+  const msg=r.days<15?'¡Tu examen está muy cerca! Dedica estos días a simulacros y a repasar tus errores.':r.cov>=100?`Con ${hh} al día alcanzas a ver todo el banco y te queda tiempo para repasar tus errores.`:`Con ${hh} al día verás cerca del ${r.cov} % del banco: empieza por las especialidades que más pesan en tu examen.`;
+  return `<div class="hl-pl-nums"><p><b>${r.days.toLocaleString('es-CO')}</b><small>días para tu examen</small></p><p><b>${r.goal}</b><small>casos al día</small></p><p><b>${r.cards}</b><small>tarjetas nuevas al día</small></p></div>
+<div class="hl-pl-bar" role="img" aria-label="Fases: casos hasta el ${f(r.d1)}, repaso hasta el ${f(r.d2)} y simulacros hasta el examen"><span class="hl-p1" style="flex:60">Casos</span><span class="hl-p2" style="flex:25">Repaso</span><span class="hl-p3" style="flex:15">Simulacros</span></div>
+<ul class="hl-pl-leg"><li><i class="hl-p1"></i>Casos por especialidad<small>hasta el ${f(r.d1)}</small></li><li><i class="hl-p2"></i>Repaso de tus errores<small>hasta el ${f(r.d2)}</small></li><li><i class="hl-p3"></i>Simulacros<small>hasta el examen, el ${f(r.ex)}</small></li></ul>
+<p class="hl-pl-msg">${msg}</p><button type="button" class="hl-b big" data-act="hl-pl-go">Empezar con este plan</button><small class="hl-pl-note">Lo puedes cambiar cuando quieras en tu perfil.</small>`}
+function hlPlannerHTML(){const P=hlPl(),t=hlISO(new Date());return `<div class="hl-planner"><div class="hl-pl-in"><label class="hl-fld">¿Cuándo es tu examen?<input type="date" id="hlPlDate" value="${P.exam}" min="${t}"></label><label class="hl-fld">Horas de estudio al día: <b id="hlPlHrsV">${P.h} ${P.h>1?'horas':'hora'}</b><input type="range" id="hlPlHrs" min="1" max="8" step="1" value="${P.h}"></label><div class="hl-pl-luna">${lunaSVG({head:true,level:3,mood:'happy'})}<p>Calculo cuántos casos te tocan cada día para ver todo el banco y llegar con simulacros al examen.</p></div></div><div class="hl-pl-out" id="hlPlOut" aria-live="polite">${hlPlanOut()}</div></div>`}
+// Niveles de Luna
+function hlLvlSet(i){i=Math.max(0,Math.min(6,+i||0));HL.lvl=i;const L=LUNA_LEVELS[i],a=$('hlLvlArt'),n=$('hlLvlName'),x=$('hlLvlXp'),r=$('hlLvl');
+  if(a){a.innerHTML=lunaSVG({level:i,mood:i>=5?'cheer':'happy'});a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop')}
+  if(n)n.textContent=L[0];if(x)x.textContent=i?`desde ${L[2].toLocaleString('es-CO')} XP`:'así empiezas';if(r&&+r.value!==i)r.value=i;
+  document.querySelectorAll('.hl-lvl-ticks button').forEach((b,k)=>b.classList.toggle('on',k===i))}
+function hlLvlHTML(){const i=HL.lvl??3,L=LUNA_LEVELS[i];return `<div class="hl-lvl-art" id="hlLvlArt">${lunaSVG({level:i,mood:i>=5?'cheer':'happy'})}</div><div><h2>Sube de nivel con Luna</h2><p class="hl-sub">Ganas experiencia con cada caso, cada repaso y cada paciente. Luna cambia de atuendo contigo: mueve la barra y mira.</p><div class="hl-lvl-card"><b id="hlLvlName">${L[0]}</b><small id="hlLvlXp">${i?`desde ${L[2].toLocaleString('es-CO')} XP`:'así empiezas'}</small></div><input type="range" id="hlLvl" min="0" max="6" step="1" value="${i}" aria-label="Nivel de Luna"><div class="hl-lvl-ticks">${LUNA_LEVELS.map((x,k)=>`<button type="button" class="${k===i?'on':''}" data-act="hl-lvl:${k}" title="${x[0]}" aria-label="${x[0]}">${lunaSVG({head:true,level:k})}<small>${x[1]}</small></button>`).join('')}</div></div>`}
+// Cifras de la portada
+const hlLandTot=()=>Math.max(hlTotal(),1003);
+const hlLandSps=()=>Object.values(HL.man?.conteo||{}).filter(n=>n>0).length||29;
+function hlCount(el){const to=+el.dataset.count,t0=performance.now(),d=1300;const f=now=>{const k=Math.min(1,(now-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('es-CO');if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+// Comportamiento de la portada: animaciones al bajar, contadores, recorrido automático, barra fija en el celular
+function hlLandInit(){const root=document.querySelector('.hl-land');if(!root)return;const IO=window.IntersectionObserver,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  hlMonStart();const ep=$('hlEcgP');if(ep)hlEcgPaper(ep);
+  if(IO&&!rm){root.classList.add('hl-anim');const io=new IO(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});root.querySelectorAll('.hl-rv').forEach(el=>io.observe(el));
+    const io2=new IO(es=>es.forEach(e=>{if(e.isIntersecting){hlCount(e.target);io2.unobserve(e.target)}}),{threshold:.5});root.querySelectorAll('[data-count]').forEach(el=>{el.textContent='0';io2.observe(el)})}
+  const tour=$('hlTour');if(tour){if(rm)tour.classList.remove('auto');
+    tour.addEventListener('animationend',e=>{if(e.animationName==='hlTourBar'&&tour.classList.contains('auto'))hlTourGo(((HL.tour||0)+1)%HL_TOUR.length,true)});
+    if(IO)new IO(es=>tour.classList.toggle('paused',!es[es.length-1].isIntersecting),{threshold:.3}).observe(tour);
+    const ph=tour.querySelector('.hl-phone');if(ph&&!rm&&matchMedia('(pointer:fine)').matches){tour.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform=`rotateY(${(x*12).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg)`});tour.addEventListener('pointerleave',()=>{ph.style.transform=''})}}
+  const fl=$('hlFlip');if(fl)fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hlLandAct('hl-flip')}});
+  const st=$('hlSticky'),hero=root.querySelector('.hl-hero'),fin=root.querySelector('.hl-final');if(st&&IO&&hero&&fin){let hv=true,fv=false;new IO(es=>{es.forEach(e=>{if(e.target===hero)hv=e.isIntersecting;else fv=e.isIntersecting});st.classList.toggle('on',!hv&&!fv)},{threshold:0}).observe(hero);
+    const io3=new IO(es=>{es.forEach(e=>{fv=e.isIntersecting});st.classList.toggle('on',!hv&&!fv)},{threshold:0});io3.observe(fin)}}
+function hlLandAct(a,b){
+  if(a==='hl-sim'){hlSimDo(b);return true}
+  if(a==='hl-sim-reset'){HL.sim=hlSimNew();hlSimPaint();return true}
+  if(a==='hl-sim-snd'){HL.simSnd=!HL.simSnd;if(HL.simSnd){try{hlAC=hlAC||new (window.AudioContext||window.webkitAudioContext)();hlAC.resume()}catch(e){}}const e=document.querySelector('.hl-snd');if(e){e.setAttribute('aria-pressed',HL.simSnd);e.innerHTML=hlSndSVG()}return true}
+  if(a==='hl-sim3d'){HL.after='h-iam';return hlAct('hl-try')}
+  if(a==='hl-tour'){hlTourGo(+b||0);return true}
+  if(a==='hl-flip'){const f=$('hlFlip');if(f){const on=!f.classList.contains('on');f.classList.toggle('on',on);f.setAttribute('aria-pressed',on)}return true}
+  if(a==='hl-audio'){hlAudio();return true}
+  if(a==='hl-pl-go'){const P=hlPl(),r=hlPlanCalc();profileDraft=Object.assign(defaultProfile(),{exam:P.exam},r&&r.days>0?{goal:r.goal,newCards:r.cards}:{});return hlAct('hl-try')}
+  if(a==='hl-lvl'){hlLvlSet(b);return true}
+  if(a==='hl-sample-next'){HL.si=(HL.si||0)+1;HL.sample=null;const el=$('hlSample');if(el)el.innerHTML=hlSampleHTML();return true}
+  if(a==='hl-try'){hlAudStop();HL.simSnd=false}
+  return false}
+// Después del registro: si venía de la portada con un paciente, se lo abrimos
+function hlAfterOnboard(){const a=HL.after;HL.after=null;if(!a||!MD_CASE_IDX.some(c=>c.id===a))return;setTimeout(()=>{go('hospital');setTimeout(()=>hoOpen(a),250)},300)}
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;
+  if(t.id==='hlPlDate'||t.id==='hlPlHrs'){const P=hlPl();if(t.id==='hlPlDate')P.exam=t.value;else{P.h=+t.value;const v=$('hlPlHrsV');if(v)v.textContent=P.h+(P.h>1?' horas':' hora')}const o=$('hlPlOut');if(o)o.innerHTML=hlPlanOut()}
+  else if(t.id==='hlLvl')hlLvlSet(t.value)});
+function hlLandingHTML(){
+  const tot=hlLandTot(),nsp=hlLandSps(),fmt=n=>n.toLocaleString('es-CO');
+  return `<div class="hl-land">
+<header class="hl-top"><div class="hl-wrap">${hlLogo()}<nav><a href="#planes" class="hl-link">Planes</a><button type="button" class="hl-b ghost" data-act="hl-code">Tengo un código</button><button type="button" class="hl-b" data-act="hl-try">Probar gratis</button></nav></div></header>
+<section class="hl-hero hl-wrap"><div class="hl-hero-txt"><span class="hl-kicker">Preparación para residencias médicas</span><h1>Tu camino a la residencia, <em>paso a paso.</em></h1><p>Casos clínicos explicados, pacientes virtuales que te responden, cartillas para no olvidar y simulacros, con la Dra. Luna a tu lado hasta tu especialidad.</p><div class="hl-cta"><button type="button" class="hl-b big" data-act="hl-try">Probar gratis</button><a class="hl-b big ghost" href="#planes">Ver planes</a></div><ul class="hl-stats"><li><b data-count="${tot}">${fmt(tot)}</b><span>casos clínicos</span></li><li><b data-count="${nsp}">${nsp}</b><span>especialidades</span></li><li><b data-count="${MD_CASE_IDX.length}">${MD_CASE_IDX.length}</b><span>pacientes virtuales</span></li><li><b data-count="${MD_CART_IDX.length}">${MD_CART_IDX.length}</b><span>cartillas</span></li></ul></div>
+<div class="hl-hero-sim"><p class="hl-sim-tag"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 4c10 2 18 8 22 20m0 0l-7-4m7 4l3-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pruébalo aquí: atiende a don Jorge</p>${hlSimHTML()}</div></section>
+<section class="hl-exams hl-wrap"><p>Entrena con casos tipo examen de residencia</p><div class="hl-chips">${['Residencias en Colombia','ENARM · México','MIR · España','EUNACOM · Chile','Residencias · Argentina','Residentado · Perú','USMLE · pronto en inglés'].map(x=>`<span>${x}</span>`).join('')}</div></section>
+<section class="hl-wrap hl-sec hl-tour-sec hl-rv"><h2>Mira Huella por dentro</h2><p class="hl-sub">Capturas reales de la app en un celular. Toca cada pestaña.</p>${hlTourHTML()}</section>
+<section class="hl-wrap hl-sec hl-trybox hl-rv"><div><h2>Pruébalo ahora</h2><p>Así se ve un caso en Huella. Responde y mira cómo te explica Luna.</p><ul class="hl-checks"><li>Lees el caso y encuentras el dato clave.</li><li>Entiendes por qué es la correcta y por qué no las otras.</li><li>Lo que fallas vuelve en tus repasos hasta que lo dominas.</li></ul></div><div id="hlSample">${hlSampleHTML()}</div></section>
+<section class="hl-wrap hl-sec hl-cart-sec hl-rv"><div class="hl-cart-txt"><h2>Aprende con cosas de todos los días</h2><p class="hl-sub">Cada tema, explicado con una imagen que no se olvida. Toca la tarjeta para voltearla, escucha a Luna o descarga la cartilla completa.</p><div class="hl-row hl-left"><button type="button" class="hl-b hl-audio" id="hlAudioBtn" data-act="hl-audio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Escuchar a Luna · 52 s</span></button><a class="hl-b ghost" href="cartillas/c-sca.pdf" download="Cartilla_Huella_Infarto.pdf">Descargar el PDF</a></div><a class="hl-pdfprev" href="cartillas/c-sca.pdf" download="Cartilla_Huella_Infarto.pdf"><img src="portada/cartilla_pdf.webp" alt="Primera página de la cartilla del infarto en PDF" width="420" height="595" loading="lazy"><span>Cartilla del infarto · PDF de 2 páginas</span></a></div>${hlFlipHTML()}</section>
+<section id="plan" class="hl-wrap hl-sec hl-rv"><h2>Arma tu plan hasta el examen</h2><p class="hl-sub">Dinos cuándo es y cuánto tiempo tienes al día. Luna hace las cuentas.</p>${hlPlannerHTML()}</section>
+<section class="hl-wrap hl-sec hl-lvl-sec hl-rv">${hlLvlHTML()}</section>
+<section id="planes" class="hl-wrap hl-sec hl-rv"><h2>Planes</h2><div class="hl-pricing">
+<div class="hl-pcard"><b>Gratis</b><span class="hl-price">$0</span><small>Para conocer Huella</small><ul class="hl-checks"><li>3 preguntas para probar (una por especialidad)</li><li>1 paciente del hospital 3D</li><li>1 cartilla y la Palabra del día</li><li>Atlas 3D: corazón</li></ul><button type="button" class="hl-b ghost" data-act="hl-try">Probar gratis</button></div>
+<div class="hl-pcard star"><span class="hl-ribbon">Recomendado</span><b>Fundador</b><span class="hl-price">${hlMoney(HL_CFG.fundador)}</span><small>Pago único · acceso de por vida${HL_CFG.cupos!=null?` · quedan ${HL_CFG.cupos} cupos`:' · cupos limitados'}</small><ul class="hl-checks"><li>${fmt(tot)} casos clínicos y todos los que vengan</li><li>Los ${MD_CASE_IDX.length} pacientes del hospital y las ${MD_CART_IDX.length} cartillas</li><li>Simulacros ilimitados y Atlas 3D completo</li><li>Sin mensualidades</li></ul><button type="button" class="hl-b" data-act="hl-buy:fundador">Quiero ser fundador</button></div>
+<div class="hl-pcard"><b>Anual</b><span class="hl-price">${hlMoney(HL_CFG.anual)}</span><small>12 meses de acceso completo</small><ul class="hl-checks"><li>Todo el banco de casos</li><li>Hospital, cartillas y juegos</li><li>Atlas 3D completo</li><li>Ideal para una temporada de examen</li></ul><button type="button" class="hl-b ghost" data-act="hl-buy:anual">Elegir anual</button></div>
+</div></section>
+<section class="hl-wrap hl-sec hl-rv"><h2>¿Cómo pago?</h2><div class="hl-how"><div><span>1</span><h3>Paga con Bre-B</h3><p>Desde Nequi o cualquier banco de Colombia, escaneando el QR o con la llave ${esc(HL_CFG.llave)}.</p></div><div><span>2</span><h3>Envía el comprobante</h3><p>Por WhatsApp, con un mensaje que ya incluye tu código de dispositivo.</p></div><div><span>3</span><h3>Activa tu código</h3><p>Te enviamos un código o un enlace. Lo pegas y listo: todo desbloqueado.</p></div></div></section>
+<section class="hl-wrap hl-sec hl-faq hl-rv"><h2>Preguntas frecuentes</h2>${[['¿Sirve para mi examen?','Los casos cubren lo que se pregunta en los exámenes de residencia de Colombia y de otros países de habla hispana. Seguimos agregando especialidades y formatos.'],['¿Necesito crear una cuenta?','No. Tu progreso se guarda en tu navegador. Puedes exportar una copia de seguridad desde tu perfil.'],['¿Puedo usarlo en varios dispositivos?','Cada código se activa en un dispositivo. Si cambias de celular o borras los datos del navegador, escríbenos y te damos un código nuevo.'],['¿Qué pasa cuando agregan preguntas?','Te llegan solas: abre Huella y en tu plan toca “Buscar preguntas nuevas”.'],['¿Reemplaza a mis libros o a mi criterio clínico?','No. Huella es material de estudio: cada caso cita su fuente para que profundices.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</section>
+<section class="hl-wrap hl-final">${lunaSVG({mood:'cheer',level:6})}<div><h2>Tu residencia empieza hoy.</h2><p>Prueba gratis, sin tarjetas ni registros.</p><button type="button" class="hl-b big" data-act="hl-try">Empezar gratis</button></div></section>
+<footer class="hl-foot hl-wrap">Huella · Preparación para residencias médicas · Contenido educativo: no reemplaza el criterio clínico. Imágenes clínicas: Wikimedia Commons (licencias CC, con crédito en cada imagen). Anatomía 3D: Z-Anatomy (CC BY-SA 4.0), basada en BodyParts3D (CC BY-SA 2.1 JP). Personajes 3D: Microsoft Rocketbox (MIT). Voces: Kokoro (Apache 2.0).</footer>
+<div class="hl-sticky" id="hlSticky"><button type="button" class="hl-b" data-act="hl-try">Probar gratis</button><a class="hl-b ghost" href="#planes">Ver planes</a></div>
+</div>`}
 
 // ===== Atlas 3D · cuerpo humano completo con modelos de Z-Anatomy =====
 // Modelos: Z-Anatomy (CC BY-SA 4.0), derivados de BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Se cargan bajo demanda desde atlas/*.glb.
@@ -2684,7 +2999,7 @@ const JU_KB=['QWERTYUIOP','ASDFGHJKLÑ','⏎ZXCVBNM⌫'];
 function juScore(g,w){const r=Array(w.length).fill('x'),cnt={};for(let i=0;i<w.length;i++){if(g[i]===w[i])r[i]='g';else cnt[w[i]]=(cnt[w[i]]||0)+1}for(let i=0;i<w.length;i++)if(r[i]!=='g'&&cnt[g[i]]>0){r[i]='y';cnt[g[i]]--}return r}
 function juWordState(libre){const m=mdS(),d=dateKey();if(!libre){const t=juWordToday();let st=m.games.palabra;if(!st||st.day!==d)st=m.games.palabra=Object.assign(st||{},{day:d,w:t.w,n:t.n,guesses:[],fin:false,solved:false});return {g:'palabra',libre:false,n:t.n,w:t.w,item:t,cur:'',st,msg:''}}
   const L=MD_GAMES.palabras,t=L[Math.floor(Math.random()*L.length)];return {g:'palabra',libre:true,n:'libre',w:t.w,item:t,cur:'',st:{guesses:[],fin:false,solved:false},msg:''}}
-function juWordBody(s){const w=s.w,st=s.st,rows=[];for(let r=0;r<6;r++){const g=st.guesses[r],cur=r===st.guesses.length&&!st.fin?s.cur:'';const sc=g?juScore(g,w):null;rows.push(`<div class="ju-row ${r===st.guesses.length&&s.shake?'shake':''}">${Array.from({length:w.length},(_,c)=>`<i class="${sc?sc[c]:''} ${cur[c]?'f':''}" style="--d:${c*90}ms">${esc((g||cur)[c]||'')}</i>`).join('')}</div>`)}
+function juWordBody(s){const w=s.w,st=s.st,rows=[],last=st.guesses.length-1,el=s.flipAt?performance.now()-s.flipAt:1e9,fx=el<w.length*90+600;for(let r=0;r<6;r++){const g=st.guesses[r],cur=r===st.guesses.length&&!st.fin?s.cur:'';const sc=g?juScore(g,w):null;rows.push(`<div class="ju-row ${r===st.guesses.length&&s.shake?'shake':''}">${Array.from({length:w.length},(_,c)=>`<i class="${sc?sc[c]:''}${sc&&fx&&r===last?' fx':''} ${cur[c]?'f':''}" style="--d:${c*90-(r===last?Math.round(el):0)}ms">${esc((g||cur)[c]||'')}</i>`).join('')}</div>`)}
   const best={};for(const g of st.guesses){const sc=juScore(g,w);[...g].forEach((ch,i)=>{const v=sc[i],o=best[ch];if(v==='g'||(v==='y'&&o!=='g')||(!o))best[ch]=v})}
   const it=s.item,end=st.fin?`<div class="ca-fb ${st.solved?'good':'bad'}"><div class="ca-fbh">${st.solved?`¡Lo lograste en ${st.guesses.length}/6!`:'La palabra era:'} <b>${esc(it.d)}</b></div><p>${caFmt(it.e||it.h)}</p></div><div class="ca-endb">${s.libre?'':`<button class="btn primary" data-hx="ju-share">Compartir resultado</button>`}<button class="btn" data-hx="ju-libre">Práctica libre</button><button class="btn" data-hx="close">Volver</button></div>${s.libre?'':`<p class="muted">Mañana habrá una palabra nueva. Racha: ${mdS().games.palabra?.streak||0} 🔥</p>`}`:'';
   return `<p class="muted ju-wsub">${w.length} letras · término médico${s.libre?' (práctica libre)':''}</p><div class="ju-board">${rows.join('')}</div>${s.msg?`<p class="ju-msg">${esc(s.msg)}</p>`:''}${st.fin?end:`<div class="ju-hintb">${s.hint||st.guesses.length>=3?`<p>💡 ${esc(it.h)}</p>`:'<button class="btn" data-hx="ju-hint">💡 Ver pista</button>'}</div><div class="ju-kb">${JU_KB.map(r=>`<div>${[...r].map(k=>k==='⏎'?'<button class="ju-k wide" data-hx="ju-k:ENTER">Enviar</button>':k==='⌫'?'<button class="ju-k wide" data-hx="ju-k:DEL" aria-label="Borrar">⌫</button>':`<button class="ju-k ${best[k]||''}" data-hx="ju-k:${k}">${k}</button>`).join('')}</div>`).join('')}</div>`}`}
@@ -2692,7 +3007,7 @@ HXA['ju-hint']=()=>{HX.s.hint=true;juPaint(HX.s)};
 HXA['ju-libre']=()=>hxOpen('game',juWordState(true));
 HXA['ju-k']=k=>{const s=HX.s,st=s.st;if(st.fin)return;s.msg='';s.shake=false;
   if(k==='DEL'){s.cur=s.cur.slice(0,-1);juPaint(s);return}
-  if(k==='ENTER'){if(s.cur.length<s.w.length){s.msg='Faltan letras.';s.shake=true;juPaint(s);return}st.guesses.push(s.cur);s.cur='';
+  if(k==='ENTER'){if(s.cur.length<s.w.length){s.msg='Faltan letras.';s.shake=true;juPaint(s);return}st.guesses.push(s.cur);s.flipAt=performance.now();s.cur='';
     if(st.guesses[st.guesses.length-1]===s.w){st.fin=true;st.solved=true}else if(st.guesses.length>=6)st.fin=true;
     if(st.fin&&!s.libre){const m=mdS(),p=m.games.palabra,y=new Date();y.setDate(y.getDate()-1);p.played=(p.played||0)+1;if(st.solved){p.wins=(p.wins||0)+1;p.streak=p.lastWin===dateKey(y)?(p.streak||0)+1:1;p.lastWin=dateKey();if(st.guesses.length<=2)p.two=true}else p.streak=0;p.maxStreak=Math.max(p.maxStreak||0,p.streak||0);s.xp=mdXP(st.solved?15+(6-st.guesses.length)*3:5);save();mdBadges()}
     else if(!s.libre)save();juPaint(s);return}
