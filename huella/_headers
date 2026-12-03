@@ -6,3 +6,9 @@
   Cache-Control: no-cache
 /atlas/*
   Cache-Control: public, max-age=604800
+/hospital3d/*
+  Cache-Control: public, max-age=604800
+/voz/*
+  Cache-Control: public, max-age=604800
+/cartillas/*
+  Cache-Control: public, max-age=86400

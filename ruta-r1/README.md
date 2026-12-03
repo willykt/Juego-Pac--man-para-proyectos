@@ -1,10 +1,11 @@
 # Huella · Preparación para residencias médicas (antes Ruta R1)
 
-La app publicable está en la carpeta [`huella/`](../huella): se sube completa a Netlify (arrastrando la carpeta en *Deploys*).
+La app publicable está en la carpeta [`huella/`](../huella). Netlify la publica directamente desde GitHub (directorio de publicación `huella`, sin comando de compilación); también se puede subir arrastrando la carpeta en *Deploys*.
 
-- `huella/index.html`: la app, con la portada, la Dra. Luna y la demo gratuita (5 casos por especialidad).
+- `huella/index.html`: la app, con la portada, la Dra. Luna y la versión gratuita.
 - `huella/banco/`: el banco completo en paquetes cifrados (AES-GCM) y su índice `manifest.json`. Solo se abren con un código de acceso válido.
 - `huella/ajustes.json`: precios, cupos de fundador, llave Bre-B y WhatsApp.
+- `huella/hospital3d/` (personajes 3D), `huella/voz/` (voces del paciente, la enfermera y Luna) y `huella/cartillas/` (PDF imprimibles): se descargan solo cuando se usan.
 - La herramienta de administrador (códigos y carga de preguntas) **no está en este repositorio** porque contiene las llaves privadas.
 
 ![Atlas 3D](../huella-atlas-corazon.png)
@@ -13,7 +14,6 @@ La app publicable está en la carpeta [`huella/`](../huella): se sube completa a
 - **Portada** con la propuesta de valor, un caso de prueba interactivo, niveles, planes, pasos de pago y preguntas frecuentes.
 - **Dra. Luna**, la mascota (una cocker spaniel), acompaña el estudio y sube de nivel contigo: Estudiante, Interna, Rural, Residente R1, R2, R3 y Especialista.
 - **14 especialidades y 1323 casos**: se agregaron Cardiología, Infectología, Neumología y Gastroenterología y hepatología (80 casos cada una), priorizadas según el peso de cada área en los exámenes de residencia colombianos.
-- **Versión gratuita**: 70 casos (5 por especialidad), Hospital virtual, salas y Atlas 3D del corazón.
 - **Huella Completa**: pago con Bre-B (QR o llave) y comprobante por WhatsApp; el acceso se activa con un código firmado (ECDSA P-256) ligado al dispositivo, o con un enlace de activación.
 - **Banco fuera del HTML**: las preguntas se cargan desde `banco/` y se guardan en IndexedDB; en localStorage solo queda el progreso. Agregar preguntas no cambia el enlace.
 - Edad opcional en el registro y exámenes de varios países en el objetivo.
@@ -23,7 +23,6 @@ La app publicable está en la carpeta [`huella/`](../huella): se sube completa a
 - **Hospital virtual 2.0**: 26 pacientes en 7 áreas (Urgencias, Sala de partos, Pediatría, Trauma y cirugía, Toxicología, Cuidado intensivo y Consulta externa). Monitor en vivo con ECG, pletismografía y respiración; signos vitales que empeoran si no se actúa y mejoran con el manejo correcto; interrogatorio, examen físico, más de 50 paraclínicos con tiempo y costo en pesos, más de 90 tratamientos, ECG de 12 derivaciones, diagnóstico y destino. Informe final con puntaje, estrellas, acciones clave, decisiones dañinas, costo y perlas. Modo guiado, modo reto y *Turno de 3 pacientes*.
 - **Juegos**: Palabra del día (para compartir), Triage relámpago (Resolución 5596 de 2015), Diagnóstico en 5 pistas, Verdadero o falso en 60 segundos, Parejas y Ordena el algoritmo.
 - **Misión del día** en *Hoy*, **logros**, experiencia que sube el nivel de Luna y resultados para compartir por WhatsApp.
-- Versión gratuita: 10 cartillas, 4 pacientes y todos los juegos. Huella Completa desbloquea todo.
 - El contenido se escribe en archivos de texto simples (`build/content/`) y se compila con `build/hl/make_mundo.js`; las cartillas y casos premium viajan cifrados en `huella/banco/cartillas.bin` y `huella/banco/hospital.bin`.
 
 ## Funciones
@@ -63,6 +62,11 @@ La app publicable está en la carpeta [`huella/`](../huella): se sube completa a
 - **Hospital virtual**: pestaña de hipótesis (diagnóstico diferencial: el diagnóstico final se elige entre tus hipótesis), interconsultas a 15 servicios con respuesta del especialista, glosario al tocar los términos subrayados, pista del especialista, voz del paciente opcional y «Así lo haría un experto» en el informe.
 - **Atlas 3D de cuerpo completo** con modelos de [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy): esqueleto, músculos, corazón y vasos, sistema nervioso y sentidos, vísceras, sistema linfático y articulaciones (2 751 estructuras, el 96 % con nombre en español). Están en `huella/atlas/` y cada sistema se descarga al abrirlo.
 
+## Novedades v6: hospital en 3D
+- **Caso del infarto en 3D** (gratis): don Jorge en una sala de urgencias en 3D con personajes realistas. Respira al ritmo de su frecuencia respiratoria, cambia de color (palidez, cianosis) y de gesto según sus signos vitales, y los equipos aparecen según lo que ordenas (cánula, máscara, líquidos; monitor con ECG en vivo y reloj que avanza con el caso). El paciente y la enfermera hablan con movimiento de labios y subtítulos; hay cámaras *Sala*, *Cara* y *Monitor* (también se gira arrastrando) y un botón para volver a la vista 2D. Se descarga solo al abrir el caso (unos 2,3 MB con las voces, más el motor 3D); si el equipo no soporta 3D, el caso sigue en 2D.
+- **Cartilla 2.0 del síndrome coronario agudo** (gratis): Luna la explica en audio (1 minuto), PDF para descargar o imprimir con un código QR que abre la cartilla en la app (`#cartilla/c-sca`), y al terminar lleva directo al caso de don Jorge.
+- **Versión gratuita**: 3 preguntas, el caso del infarto en 3D, la cartilla del infarto, la Palabra del día y el Atlas 3D del corazón. Los 2 612 casos clínicos, las 43 cartillas, los 26 pacientes, los simulacros, las salas y los demás juegos hacen parte de Huella Completa.
+
 ## Requisitos
 - El motor 3D (three.js) se descarga de `cdn.jsdelivr.net` la primera vez: se necesita internet. Sin conexión se muestra la vista 3D básica anterior.
 - WebGL 2 y un navegador con `DecompressionStream` (Chrome 80+, Safari 16.4+, Firefox 113+).
@@ -73,4 +77,5 @@ La app publicable está en la carpeta [`huella/`](../huella): se sube completa a
 - Mallas anatómicas: **BodyParts3D**, © The Database Center for Life Science, licencia [CC BY-SA 2.1 Japón](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.es). Mitsuhashi N, et al. *BodyParts3D: 3D structure database for anatomical concepts.* Nucleic Acids Res. 2009;37:D782-5. Obtenidas de [Kevin-Mattheus-Moerman/BodyParts3D](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D); se simplificaron, recortaron y comprimieron. Las mallas adaptadas se comparten bajo la misma licencia.
 - Atlas de cuerpo completo: modelos de **Z-Anatomy** («Z-Anatomy - The libre 3D atlas of anatomy»), licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es), derivados de BodyParts3D; nombres en español del archivo TA2.csv del proyecto (traducción de Carlos Torres Villar). Se convirtieron, simplificaron y comprimieron para la web, y se excluyeron el riñón y el oído interno por provenir de modelos con licencia no comercial. Detalle en [`huella/atlas/LEEME-LICENCIA.txt`](../huella/atlas/LEEME-LICENCIA.txt).
 - [three.js](https://threejs.org) r169 y el decodificador de [meshoptimizer](https://github.com/zeux/meshoptimizer): licencia MIT.
+- Personajes del hospital 3D: [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), licencia MIT, adaptados para la web. Voces generadas con [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Detalle en [`huella/hospital3d/LEEME-LICENCIA.txt`](../huella/hospital3d/LEEME-LICENCIA.txt).
 - Contenido educativo: no sustituye el juicio clínico, el estudio en cadáver ni la imagen diagnóstica real.
