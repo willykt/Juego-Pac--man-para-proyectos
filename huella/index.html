@@ -1866,11 +1866,11 @@ function hlEcgPaper(cv){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWid
 const HL_TOUR=[
   ['hoy','Hoy','Tu plan de cada día','Abres Huella y ya sabes qué hacer: la misión del día, tus repasos pendientes y tu avance con Luna.',['Misión diaria con experiencia extra','Repaso espaciado de lo que fallas','Tu nivel y tu racha con Luna']],
   ['explica','Casos','Casos explicados de verdad','Cada caso trae el dato clave resaltado, la explicación paso a paso y por qué no son las otras opciones.',['{tot} casos en {sps} especialidades','Cada caso cita su guía o su fuente','Simulacros cronometrados como el examen']],
-  ['hospital','Hospital 3D','Pacientes que te responden','Interrogas, examinas, pides paraclínicos y tratas. El monitor reacciona a cada decisión que tomas.',['{pac} pacientes de urgencias, consulta, partos y UCI','Don Jorge ya te habla en 3D','Al final, tu desempeño y lo que te faltó']],
+  ['hospital','Hospital 3D','Pacientes que te responden','Interrogas, examinas, pides paraclínicos y tratas. El monitor reacciona a cada decisión que tomas.',['{pac} pacientes de urgencias, consulta, partos y UCI','{p3d} pacientes en 3D que te hablan: adultos, mayores, embarazadas y un niño','Al final, tu desempeño y lo que te faltó']],
   ['cartilla','Cartillas','Cartillas para no olvidar','Lo esencial de cada tema en tarjetas cortas, con preguntas rápidas para fijarlo.',['{car} cartillas de los temas que más preguntan','Trampas del examen, perlas y mnemotecnias','La del infarto, con la voz de Luna y en PDF']],
   ['atlas','Atlas 3D','Anatomía real en 3D','Modelos anatómicos reales que giras, cortas y aíslas, con su correlación clínica.',['El corazón, gratis para probar','Ponte a prueba con las estructuras','Funciona en tu celular']],
   ['palabra','Juegos','Repasa jugando','La Palabra del día y retos con tus amigos para repasar casi sin darte cuenta.',['Un término médico nuevo cada día','Salas con amigos en tiempo real','Ganas experiencia y subes de nivel']]];
-function hlTourTxt(i){const t=HL_TOUR[i],sub=x=>x.replace('{tot}',hlLandTot().toLocaleString('es-CO')).replace('{sps}',hlLandSps()).replace('{pac}',MD_CASE_IDX.length).replace('{car}',MD_CART_IDX.length);
+function hlTourTxt(i){const t=HL_TOUR[i],sub=x=>x.replace('{tot}',hlLandTot().toLocaleString('es-CO')).replace('{sps}',hlLandSps()).replace('{pac}',MD_CASE_IDX.length).replace('{car}',MD_CART_IDX.length).replace('{p3d}',typeof H3D_CASES!=='undefined'?Object.keys(H3D_CASES).length:1);
   return `<span class="hl-kicker">${t[1]}</span><h3>${t[2]}</h3><p>${t[3]}</p><ul class="hl-checks">${t[4].map(x=>`<li>${esc(sub(x))}</li>`).join('')}</ul><button type="button" class="hl-b" data-act="hl-try">Probar gratis</button>`}
 function hlTourHTML(){const i=HL.tour||0;return `<div class="hl-tour auto" id="hlTour"><div class="hl-tabs" role="tablist" aria-label="Partes de la app">${HL_TOUR.map((t,k)=>`<button type="button" role="tab" class="hl-tab ${k===i?'on':''}" data-act="hl-tour:${k}" aria-selected="${k===i}">${t[1]}<i></i></button>`).join('')}</div>
 <div class="hl-tour-main"><div class="hl-phone"><div class="hl-phone-scr"><div class="hl-sb"><b>9:41</b><span><i></i><i></i><i></i></span></div><div class="hl-shots">${HL_TOUR.map((t,k)=>`<img src="portada/${t[0]}.webp" alt="Captura de Huella: ${esc(t[2])}" width="600" height="1298" loading="lazy" class="${k===i?'on':''}">`).join('')}</div></div></div><div class="hl-tour-txt" id="hlTourTxt" aria-live="polite">${hlTourTxt(i)}</div></div></div>`}
@@ -2498,7 +2498,7 @@ Object.assign(HXA,{
   input:t=>{if(t.id==='hoQ'&&HX.mode==='case'){HX.s.q=t.value;hoFilter(t.value)}},
   'ho-tab':t=>{const s=HX.s;s.tab=t;s.q='';s.fb=null;hoPaint(s);$('hoPanel').scrollTop=0},
   'ho-cat':k=>{const s=HX.s;s.cat=k;hoPaint(s)},
-  'ho-ask':i=>{const s=HX.s;if(s.asked[i]!=null)return;s.asked[i]=s.min+1;s.fb=null;s.log.push({m:s.min+1,x:'Pregunta: '+s.c.hist[i].q+' → '+s.c.hist[i].a});if(hoVoiceOn(s.c)&&!h3Say(s.c,'h'+i,'pt',s.c.hist[i].a))hoSay(s.c.hist[i].a,s.c);hoAdvance(s,1);hoPaint(s)},
+  'ho-ask':i=>{const s=HX.s;if(s.asked[i]!=null)return;s.asked[i]=s.min+1;s.fb=null;s.log.push({m:s.min+1,x:'Pregunta: '+s.c.hist[i].q+' → '+s.c.hist[i].a});if(hoVoiceOn(s.c)){const [w,l]=h3Who(s.c,i);if(!h3Say(s.c,'h'+i,w,s.c.hist[i].a,l))hoSay(s.c.hist[i].a.replace(/\s*\([^)]*\)/g,''),s.c)}hoAdvance(s,1);hoPaint(s)},
   'ho-ex':id=>{const s=HX.s;if(s.exd[id]!=null)return;s.exd[id]=s.min+1;s.fb=null;const e=s.c.ex.find(x=>x.id===id);s.log.push({m:s.min+1,x:'Examen físico ('+hoExName(e||{id})+'): '+(e?e.x:HO_EX.get(id)?.[2]||'normal')});hoAdvance(s,1);hoPaint(s)},
   'ho-lab':id=>{const s=HX.s,L=HO_LAB.get(id);if(!L||s.labs[id])return;s.labs[id]={at:s.min,ready:s.min+2+L[3],ok:false};s.cost+=L[4];s.fb=s.guide?null:{cls:'mid',t:'Solicitado: '+L[1]};s.log.push({m:s.min,x:'Se solicita: '+L[1]});hoAdvance(s,2);hoStabCheck(s);hoPaint(s)},
   'ho-wait':m=>{const s=HX.s;s.fb=null;s.log.push({m:s.min,x:'Observación y reevaluación ('+m+' min).'});hoAdvance(s,+m||10);hoPaint(s)},
@@ -2631,17 +2631,24 @@ function hoVoiceOn(c){let v=null;try{v=localStorage.getItem('huella.voz')}catch(
 function h3Ac(){try{if(!H3.ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;const ac=new A(),an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.45;an.connect(ac.destination);H3.ac=ac;H3.an=an;H3.td=new Float32Array(an.fftSize);H3.fd=new Uint8Array(an.frequencyBinCount)}
   if(H3.ac.state==='suspended')H3.ac.resume().catch(()=>{});return H3.ac}catch(e){return null}}
 function h3Clip(url){if(!H3.buf[url])H3.buf[url]=fetch(url).then(r=>{if(!r.ok)throw Error('audio '+r.status);return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>H3.ac.decodeAudioData(b,ok,ko))).catch(e=>{delete H3.buf[url];throw e});return H3.buf[url]}
-// who: 'pt' paciente (interrumpe) | 'nu' enfermera (en cola). Devuelve false si el caso no tiene voz grabada.
-function h3Say(c,id,who,text){if(!c||!H3D_CASES[c.id]||!hoVoiceOn(c)||!h3Ac())return false;
-  const it={url:(who==='nu'?H3_VOZ:H3D_CASES[c.id].voz)+id+'.mp3',who,text,c:c.id};
-  if(who==='pt'){H3.q=[];h3Stop();h3Play(it)}else if(H3.cur||H3.busy){if(H3.q.length<2)H3.q.push(it)}else h3Play(it);return true}
+// who: 'pt' paciente | 'ac' acompañante (sin labios) | 'nu' enfermera. Las frases del caso interrumpen; los avisos comunes de la enfermera (n_*) van en cola.
+// Devuelve false si el caso no tiene voz grabada.
+function h3Say(c,id,who,text,lab){if(!c||!H3D_CASES[c.id]||!hoVoiceOn(c)||!h3Ac())return false;const com=id.startsWith('n_');
+  const it={url:(com?H3_VOZ:H3D_CASES[c.id].voz)+id+'.mp3',id,who,text,lab,c:c.id};
+  if(!com){H3.q=[];h3Stop();h3Play(it)}else if(H3.cur||H3.busy){if(H3.q.length<2)H3.q.push(it)}else h3Play(it);return true}
+// Quién responde cada pregunta: lo marca la historia ("(hija)", "(enfermera)") o el caso (hv: 'ac' | 'nu' | {índice: quién}).
+const H3_QUIEN=/\s*\((enfermera|param[eé]dico|amig[oa]|compañer[oa]|herman[oa]|hij[oa]|espos[oa]|mam[aá]|pap[aá])\)\s*\.?\s*$/i;
+function h3Who(c,i){const a=c.hist[i].a,m=H3_QUIEN.exec(a),h=H3D_CASES[c.id]?.hv;if(m){const w=m[1].toLowerCase();return w==='enfermera'?['nu']:['ac',w[0].toUpperCase()+w.slice(1)]}
+  return [typeof h==='string'?h:(h&&h[i])||'pt']}
+function h3Txt(t){t=String(t||'').replace(/\*\*/g,'');if(!H3_QUIEN.test(t))return t;t=t.replace(H3_QUIEN,'');return /[.!?…]$/.test(t)?t:t+'.'}
 function h3Play(it){const tok=++H3.tok;H3.busy=true;
   h3Clip(it.url).then(b=>{if(tok!==H3.tok)return;const src=H3.ac.createBufferSource();src.buffer=b;src.connect(H3.an);src.start();H3.cur={...it,src};H3.busy=false;h3Sub(it);if(it.who==='pt')h3AutoCam(true);
     src.onended=()=>{if(!H3.cur||H3.cur.src!==src)return;H3.cur=null;if(it.who==='pt')h3AutoCam(false);setTimeout(()=>{if(!H3.cur&&!H3.busy)h3SubHide()},900);const n=H3.q.shift();if(n)setTimeout(()=>{if(!H3.cur&&!H3.busy)h3Play(n)},380)}})
-  .catch(()=>{if(tok!==H3.tok)return;H3.busy=false;if(it.who==='pt'&&it.text)hoSay(it.text)})}
+  .catch(()=>{if(tok!==H3.tok)return;H3.busy=false;if(!it.id.startsWith('n_')&&it.text)hoSay(h3Txt(it.text).replace(/\s*\([^)]*\)/g,''))})}
 function h3Stop(){H3.tok++;H3.busy=false;if(H3.cur){try{H3.cur.src.onended=null;H3.cur.src.stop()}catch(e){}H3.cur=null}}
 function h3Hush(){H3.q=[];h3Stop();h3SubHide();H3.lv=0}
-function h3Sub(it){const e=$('h3Say');if(!e)return;e.className='h3-say '+it.who;e.innerHTML=`<small>${it.who==='pt'?esc(H3D_CASES[it.c]?.quien||'Paciente'):'Enfermera'}</small>${esc(String(it.text||'').replace(/\*\*/g,''))}`;e.hidden=false}
+function h3Sub(it){const e=$('h3Say');if(!e)return;const cfg=H3D_CASES[it.c]||{},lab=it.lab||(it.who==='pt'?cfg.quien||'Paciente':it.who==='ac'?cfg.ac||'Acompañante':'Enfermera');
+  e.className='h3-say '+it.who;e.innerHTML=`<small>${esc(lab)}</small>${esc(h3Txt(it.text)).replace(/\(([^)]*)\)/g,'<i>($1)</i>')}`;e.hidden=false}
 function h3SubHide(){const e=$('h3Say');if(e)e.hidden=true}
 function h3AutoCam(on){if(!H3.R||H3.manual)return;clearTimeout(H3.autoT);if(on){if(H3.cam==='general'){H3.cam='cara';H3.auto=true;h3Cams()}}else if(H3.auto)H3.autoT=setTimeout(()=>{if(H3.auto&&!H3.cur){H3.cam='general';H3.auto=false;h3Cams()}},1400)}
 
@@ -2649,10 +2656,10 @@ function h3AutoCam(on){if(!H3.R||H3.manual)return;clearTimeout(H3.autoT);if(on){
 function h3Paint(s,kit){const c=s.c,cfg=H3D_CASES[c.id];let st=$('h3Stage');
   if(!st){$('hoAv').innerHTML=`<div class="h3-stage" id="h3Stage"><div class="h3-ph">${hoAvatar(c,{mood:hoMood(s),...kit})}</div><div class="h3-load" id="h3Load"><b>Preparando la sala 3D… <span id="h3Pct">0 %</span></b><i></i><small>La primera vez descarga unos 2 MB; después abre al instante.</small></div><div class="h3-chip" id="h3Chip"></div><div class="h3-ui"><div class="h3-cams" id="h3Cams"></div><button class="h3-btn" data-hx="h3-2d" title="Cambiar a la vista ligera en 2D">2D</button></div><div class="h3-say" id="h3Say" hidden></div><div class="h3-vit" id="h3Vit"></div></div>`;st=$('h3Stage');h3Bind(st)}
   if(H3.sess!==s)h3Reset(s);
-  H3.tg={mood:hoMood(s),kit};h3Cams();h3Hud(s);
+  H3.tg={mood:hoMood(s),kit,conv:cfg.conv&&!s.stab&&!s.paro?(s.tx[cfg.conv]!=null?.35:1):0};h3Cams();h3Hud(s);
   if(hoVoiceOn(c)&&navigator.userActivation?.isActive)h3Ac();
   const R=H3.R;
-  if(R&&R.ready){if(R.cv.parentNode!==st){st.prepend(R.cv);h3Size()}st.classList.add('ready');h3Props(R,kit);h3Start();h3Lines(s)}
+  if(R&&R.ready&&R.ptName===h3Key(cfg)){if(R.cv.parentNode!==st){st.prepend(R.cv);h3Size()}st.classList.add('ready');h3Props(R,kit);h3Start();h3Lines(s)}
   else{h3Prog(H3.prog||0);h3Boot(cfg).then(()=>{if(HX.mode==='case'&&HX.s===s&&!s.end)hoPaint(s)}).catch(e=>{console.warn('Hospital 3D',e);H3.failed=true;toast('No se pudo cargar la sala 3D: seguimos con la vista 2D.');if(HX.mode==='case'&&HX.s===s&&!s.end)hoPaint(s)})}}
 function h3Reset(s){H3.sess=s;H3.cam='general';H3.manual=false;H3.auto=false;H3.yaw=0;h3Hush();
   s._h3={txn:Object.assign({},s.txn),labs:Object.fromEntries(Object.keys(s.labs).map(k=>[k,1])),cons:Object.fromEntries(Object.keys(s.cons).map(k=>[k,1])),hi:s.min>0,mejor:false};
@@ -2663,14 +2670,14 @@ function h3Hud(s){const v=s.v,c=s.c,g=c.grupo==='embarazada'||c.grupo==='mayor'?
 function h3Cams(){const e=$('h3Cams');if(e)e.innerHTML=[['general','🏥','Sala'],['cara','🙂','Cara'],['monitor','📟','Monitor']].map(([k,i,l])=>`<button class="${H3.cam===k?'on':''}" data-hx="h3-cam:${k}" aria-pressed="${H3.cam===k}" title="${l}"><i>${i}</i><span>${l}</span></button>`).join('')}
 function h3Prog(p){H3.prog=p;const l=$('h3Load'),t=$('h3Pct');if(l)l.style.setProperty('--p',Math.round(p*100)+'%');if(t)t.textContent=Math.round(p*100)+' %'}
 // Voces de la enfermera según lo que pasó desde la última pintura; el paciente saluda y agradece.
-function h3Lines(s){const c=s.c,cfg=H3D_CASES[c.id],sn=s._h3;if(!sn)return;let line=null;
+function h3Lines(s){const c=s.c,cfg=H3D_CASES[c.id],sn=s._h3;if(!sn)return;let line=null;const ln=k=>{const x=cfg.lineas[k];return Array.isArray(x)?x:['pt',x]};
   for(const [id,n] of Object.entries(s.txn))if(sn.txn[id]!==n){sn.txn[id]=n;line='n_tx'}
   for(const id of Object.keys(s.labs))if(!sn.labs[id]){sn.labs[id]=1;const L=HO_LAB.get(id);line=id==='ecg'?'n_ecg':L&&L[2]==='img'?'n_img':'n_lab'}
   for(const id of Object.keys(s.cons))if(!sn.cons[id]){sn.cons[id]=1;line='n_cons'}
   for(const e of s.ev){if(e.startsWith('⚠️'))line='n_alarm';else if(e.startsWith('💚')&&line!=='n_alarm')line='n_stab';else if(e.startsWith('🧪')&&!line)line='n_res'}
   if(line)h3Say(c,line,'nu',H3_NURSE[line]);
-  if(!sn.hi){sn.hi=true;setTimeout(()=>{if(HX.s===s&&!s.end&&!H3.cur&&!H3.busy&&H3.ac?.state==='running'&&!Object.keys(s.asked).length)h3Say(c,'saludo','pt',cfg.lineas.saludo)},900)}
-  if(!sn.mejor&&s.stab&&hoMood(s)==='ok'){sn.mejor=true;setTimeout(()=>{if(HX.s===s&&!s.end&&!H3.cur)h3Say(c,'mejor','pt',cfg.lineas.mejor)},3200)}}
+  if(!sn.hi){sn.hi=true;setTimeout(()=>{if(HX.s===s&&!s.end&&!H3.cur&&!H3.busy&&H3.ac?.state==='running'&&!Object.keys(s.asked).length)h3Say(c,'saludo',...ln('saludo'))},900)}
+  if(!sn.mejor&&s.stab&&hoMood(s)==='ok'){sn.mejor=true;setTimeout(()=>{if(HX.s===s&&!s.end&&!H3.cur)h3Say(c,'mejor',...ln('mejor'))},3200)}}
 function h3Bind(st){let x0=null,y0=0,yaw0=0;
   st.addEventListener('pointerdown',e=>{if(e.target.closest('button')||!st.classList.contains('ready'))return;x0=e.clientX;y0=e.clientY;yaw0=H3.yaw});
   st.addEventListener('pointermove',e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)<Math.abs(e.clientY-y0)&&Math.abs(dx)<12)return;H3.yaw=Math.max(-.55,Math.min(.55,yaw0-dx*.006))});
@@ -2684,16 +2691,24 @@ Object.assign(HXA,{
   'h3-3d':()=>{H3.on=true;try{localStorage.setItem('huella.h3d','1')}catch(e){}hoPaint(HX.s)}});
 
 // ---------- motor ----------
-function h3Boot(cfg){if(H3.boot)return H3.boot;
+function h3Boot(cfg){if(H3.boot)return H3.boot.then(R=>h3Swap(R,cfg));
   H3.boot=(async()=>{h3Prog(.03);const mods=await a3Engine(),T=A3.T;
     const [gl,rb,ra]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/geometries/RoundedBoxGeometry.js'),import('three/addons/lights/RectAreaLightUniformsLib.js')]);
     h3Prog(.1);const R=h3Room(T,mods,rb.RoundedBoxGeometry,ra.RectAreaLightUniformsLib),L=new gl.GLTFLoader().setMeshoptDecoder(mods.Meshopt);
     const files=[cfg.pt,'Medical_Female_01','Medical_Female_02'],got=files.map(()=>0),tot=[1.08e6,.48e6,.5e6];
     const sc=await Promise.all(files.map((n,i)=>L.loadAsync(H3_DIR+n+'.glb',e=>{got[i]=e.loaded;if(e.total)tot[i]=e.total;h3Prog(.1+.82*got.reduce((a,b)=>a+b,0)/tot.reduce((a,b)=>a+b,0))}).then(g=>g.scene)));
-    h3Staff(R,sc[1],sc[2]);R.pt=h3Patient(R,sc[0]);h3Prog(.95);
+    R.L=L;h3Staff(R,sc[1],sc[2]);h3SetPt(R,sc[0],cfg);h3Prog(.95);
     try{await R.renderer.compileAsync(R.scene,R.camera)}catch(e){}
     R.ready=true;H3.R=R;h3Prog(1);return R})();
   H3.boot.catch(()=>{H3.boot=null});return H3.boot}
+// Cambia de paciente sin rehacer la sala: retira el anterior (y sus equipos) y carga el del caso.
+const h3Key=cfg=>cfg.pt+(cfg.panza?'|p'+cfg.panza:'');
+function h3SetPt(R,root,cfg){const before=new Set(R.scene.children);R.pt=h3Patient(R,root,cfg);R.ptObjs=R.scene.children.filter(o=>!before.has(o));R.ptName=h3Key(cfg)}
+function h3DropPt(R){for(const o of R.ptObjs||[]){R.scene.remove(o);o.traverse(m=>{m.geometry?.dispose();m.skeleton?.dispose?.();for(const x of [].concat(m.material||[])){for(const k of ['map','normalMap','roughnessMap'])x[k]?.dispose?.();x.dispose()}})}R.ptObjs=[];R.pt=null;R.ptName=null}
+function h3Swap(R,cfg){const key=h3Key(cfg);if(R.ptName===key)return R;if(H3.swapN===key&&H3.swapP)return H3.swapP;H3.swapN=key;
+  const p=H3.swapP=(async()=>{h3Prog(.05);const g=await R.L.loadAsync(H3_DIR+cfg.pt+'.glb',e=>h3Prog(.05+.85*Math.min(1,e.loaded/(e.total||1.1e6))));
+    if(H3.swapN!==key)return R;h3Sleep();h3DropPt(R);h3SetPt(R,g.scene,cfg);h3Prog(.95);try{await R.renderer.compileAsync(R.scene,R.camera)}catch(e){}R.snap=true;R.cp=null;h3Prog(1);return R})();
+  p.then(()=>{if(H3.swapP===p){H3.swapP=null;H3.swapN=null}},()=>{if(H3.swapP===p){H3.swapP=null;H3.swapN=null}});return p}
 function h3Start(){const R=H3.R;if(!R||R.running)return;R.running=true;R.lastF=0;R.renderer.setAnimationLoop(h3Tick)}
 function h3Sleep(){const R=H3.R;if(R&&R.running){R.running=false;R.renderer.setAnimationLoop(null)}h3Hush()}
 function h3Size(){const R=H3.R,st=$('h3Stage');if(!R||!st||R.cv.parentNode!==st)return;const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;
@@ -2816,7 +2831,7 @@ function h3Staff(R,nu,dr){const T=R.T;h3Prep(R,nu);h3Prep(R,dr);R.scene.add(nu,d
   R.nu=mk(nu);R.dr=mk(dr);h3SetM(R.nu.mm,'AK_44_MouthSmileLeft',.15);h3SetM(R.nu.mm,'AK_45_MouthSmileRight',.15);h3SetM(R.dr.mm,'AK_03_BrowInnerUp',.2)}
 
 // ---------- paciente semisentado con equipos ----------
-function h3Patient(R,pt){const {T,V,S,add,RB,CY,tube,BED,ZB,scene}=R,skinU={uPallor:{value:.4},uCyan:{value:0}};
+function h3Patient(R,pt,cfg={}){const {T,V,S,add,RB,CY,tube,BED,ZB,scene}=R,skinU={uPallor:{value:.4},uCyan:{value:0}};
   const headMat=h3Prep(R,pt,skinU);scene.add(pt);
   const P={lArm:[[0,0,1],-44],lArmF:[[1,0,0],-14],rArm:[[0,0,1],44],rArmF:[[1,0,0],-14],elbow:-52,spine:46,neck:28,head:10,knee:-4},rw=(n,a,d)=>h3RotW(T,pt,n,a,d);
   rw('Bip01_L_UpperArm',...P.lArm);rw('Bip01_L_UpperArm',...P.lArmF);rw('Bip01_R_UpperArm',...P.rArm);rw('Bip01_R_UpperArm',...P.rArmF);rw('Bip01_L_Forearm',[1,0,0],P.elbow);rw('Bip01_R_Forearm',[1,0,0],P.elbow);
@@ -2827,6 +2842,10 @@ function h3Patient(R,pt){const {T,V,S,add,RB,CY,tube,BED,ZB,scene}=R,skinU={uPal
   add(RB(.64,.28,.98,.1,4),S('#c9d9e6',.95),BED.x,BED.top+.18,-.2);add(RB(.66,.06,.16,.03,3),S('#f7f8f6',.9),BED.x,BED.top+.22,-.66);
   const head=wp('Bip01_Head'),neck=wp('Bip01_Neck'),eyes=wp('Bip01_LEye').add(wp('Bip01_REye')).multiplyScalar(.5),up=head.clone().sub(neck).normalize(),fwd=eyes.clone().sub(head);
   fwd.sub(up.clone().multiplyScalar(fwd.dot(up))).normalize();const right=new T.Vector3().crossVectors(up,fwd).normalize(),F={eyes,up,fwd,right,head};
+  // embarazo: abdomen grávido cubierto por la sábana (cfg.panza = tamaño relativo, 1 ≈ tercer trimestre)
+  if(cfg.panza){const pel=wp('Bip01_Pelvis'),sp=wp('Bip01_Spine2'),tu=sp.clone().sub(pel).normalize(),tf=new T.Vector3().crossVectors(right,tu).normalize(),k=cfg.panza;
+    const z=[.05,.09,.15,.16,.13],b=add(new T.SphereGeometry(1,40,28),S('#c9d9e6',.95),0,0,0);b.position.copy(pel.clone().lerp(sp,z[0]).addScaledVector(tf,z[1]*k));
+    b.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(right,tu,tf));b.scale.set(z[2],z[3],z[4]*k)}
   const at=(u,f,r)=>eyes.clone().addScaledVector(up,u).addScaledVector(fwd,f).addScaledVector(right,r),grp=()=>{const g=new T.Group();scene.add(g);return g},G={mask:grp(),can:grp(),tube:grp(),iv:grp()};
   const q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(right,up,fwd)),O2=V(-.55,1.24,ZB+.16),greenTube=S('#d9f2e3',.25,0,{transparent:true,opacity:.9});
   // máscara de no reinhalación con bolsa reservorio
@@ -2863,13 +2882,14 @@ function h3Patient(R,pt){const {T,V,S,add,RB,CY,tube,BED,ZB,scene}=R,skinU={uPal
   {const hand=wp('Bip01_R_Forearm').lerp(wp('Bip01_R_Hand'),.7);add(RB(.035,.012,.03,.004),S('#fbfbfb',.6),hand.x,hand.y+.03,hand.z,{parent:G.iv});
     tube([V(-.72,1.64,-1.95),V(-.62,1.3,-1.6),V(-.38,1.0,-.9),hand.clone().add(V(-.03,.04,0))],.0025,S('#ffffff',.2,0,{transparent:true,opacity:.85}),60,G.iv)}
   for(const g of Object.values(G))g.visible=false;
-  return {root:pt,skinU,headMat,F,G,mm:h3Morphs(pt),cur:{},sp:h3Osc(T,pt,'Bip01_Spine2',[[1,0,0]]),hd:h3Osc(T,pt,'Bip01_Head',[[0,1,0],[1,0,0]]),nb:1.5,bk:-9,br:0}}
+  return {root:pt,skinU,headMat,F,G,mm:h3Morphs(pt),cur:{},sp:h3Osc(T,pt,'Bip01_Spine2',[[1,0,0]]),hd:h3Osc(T,pt,'Bip01_Head',[[0,1,0],[1,0,0]]),
+    arms:['L','R'].flatMap(sd=>[h3Osc(T,pt,`Bip01_${sd}_UpperArm`,[[0,0,1]]),h3Osc(T,pt,`Bip01_${sd}_Forearm`,[[1,0,0]])]),cv:0,nb:1.5,bk:-9,br:0}}
 function h3Props(R,kit){const G=R.pt.G;G.mask.visible=kit.o2==='mask';G.can.visible=kit.o2==='can';G.tube.visible=kit.o2==='tube';G.iv.visible=!!kit.iv}
 
 // ---------- monitor dibujado con los signos vitales del caso ----------
 function h3Monitor(R,t,s){const x=R.mx,W=1024,H=716,v=s.v,c=s.c,M=Object.assign({},(typeof ECG_MORPH!=='undefined'&&ECG_MORPH[c.ritmo])||{hr:72},{hr:Math.max(25,v.fc)}),rr=60/M.hr;
   x.fillStyle='#04090b';x.fillRect(0,0,W,H);x.strokeStyle='rgba(60,90,80,.22)';x.lineWidth=1;x.beginPath();for(let gx=0;gx<720;gx+=24){x.moveTo(gx,60);x.lineTo(gx,H-20)}x.stroke();
-  x.fillStyle='#0d1b20';x.fillRect(0,0,W,54);x.fillStyle='#cfe3e0';x.font='600 26px Arial';x.fillText(R.cama+' · '+({bebe:'NEONATAL',nino:'PEDIÁTRICO'}[c.grupo]||'ADULTO'),18,36);x.fillStyle='#8aa';x.font='24px Arial';x.fillText('II   x1   25 mm/s',330,36);
+  x.fillStyle='#0d1b20';x.fillRect(0,0,W,54);x.fillStyle='#cfe3e0';x.font='600 26px Arial';x.fillText((H3D_CASES[c.id]?.cama||'Cama 1')+' · '+({bebe:'NEONATAL',nino:'PEDIÁTRICO'}[c.grupo]||'ADULTO'),18,36);x.fillStyle='#8aa';x.font='24px Arial';x.fillText('II   x1   25 mm/s',330,36);
   const g=c.grupo==='embarazada'||c.grupo==='mayor'?'adulto':c.grupo,al=['sat','pas','fc'].find(k=>hoAlarm(k,v[k],g));
   if(al){x.fillStyle=(Math.floor(t*2)%2)?'#e53935':'#b71c1c';x.fillRect(640,6,370,42);x.fillStyle='#fff';x.font='700 26px Arial';x.fillText('ALARMA · '+{sat:'SpO₂ BAJA',pas:v.pas<100?'PA BAJA':'PA ALTA',fc:v.fc<60?'BRADICARDIA':'TAQUICARDIA'}[al],662,36)}
   const lane=(y0,amp,col,fn)=>{x.beginPath();for(let px=0;px<=700;px+=2){const y=y0-fn(t-(700-px)/240)*amp;px?x.lineTo(px+10,y):x.moveTo(px+10,y)}x.strokeStyle=col;x.globalAlpha=.25;x.lineWidth=9;x.stroke();x.globalAlpha=1;x.lineWidth=3.2;x.stroke()};
@@ -2914,7 +2934,9 @@ function h3Tick(now){const R=H3.R,s=HX.s;if(!R)return;if(!R.cv.isConnected||HX.m
   U.uPallor.value+=(pal-U.uPallor.value)*slow;U.uCyan.value+=(cy-U.uCyan.value)*slow;if(P.headMat)P.headMat.clearcoat+=((kit.sweat?.55:.05)-P.headMat.clearcoat)*slow;
   // respiración al ritmo de la FR y movimiento leve de la cabeza
   const fr=Math.max(6,v.fr||16);P.br+=dt*fr/60*Math.PI*2;const amp=fr>26?1.7:fr>20?1.15:.8,br=Math.sin(P.br)*amp;
-  h3OscSet(P.sp,br);h3OscSet(P.hd,Math.sin(t*.31)*2.2+Math.sin(t*.13)*1.3,-br*.4+Math.sin(t*.23+1)*.8+talk*1.2*Math.sin(t*7));
+  P.cv+=((tg.conv||0)-P.cv)*slow;const cj=P.cv>.01?P.cv*Math.max(0,Math.sin(t*(19+2*Math.sin(t*.7))))**2*(.75+.25*Math.sin(t*3.1)):0;
+  h3OscSet(P.sp,br+cj*4);h3OscSet(P.hd,Math.sin(t*.31)*2.2+Math.sin(t*.13)*1.3+cj*7*Math.sin(t*1.3),-br*.4+Math.sin(t*.23+1)*.8+talk*1.2*Math.sin(t*7)-cj*10);
+  if(P.arms)P.arms.forEach((o,i)=>h3OscSet(o,cj*(i%2?-20:(i<2?-8:8))));
   // personal: respiración, peso y la enfermera habla
   for(const [S,ph,tk] of [[R.nu,0,nTalk],[R.dr,2.1,0]]){h3OscSet(S.sp,Math.sin(t*.4+ph)*1.2,Math.sin(t*.27+ph)*.8);h3OscSet(S.hd,Math.sin(t*.21+ph)*3,Math.sin(t*.17+ph)*1.5+tk*1.5*Math.sin(t*8));
     if(t>S.nb){S.bk=t;S.nb=t+2+Math.random()*4}const b=Math.max(0,1-Math.abs(t-S.bk-.08)/.08);h3SetM(S.mm,'AK_09_EyeBlinkLeft',b);h3SetM(S.mm,'AK_10_EyeBlinkRight',b);S.jaw+=(tk*.45-S.jaw)*fast;h3SetM(S.mm,'AK_25_JawOpen',S.jaw)}
@@ -2924,6 +2946,31 @@ function h3Tick(now){const R=H3.R,s=HX.s;if(!R)return;if(!R.cv.isConnected||HX.m
   if(t-R.monT>1/(R.mob?12:20)){R.monT=t;h3Monitor(R,t,s)}
   if(typeof monSound!=='undefined'&&monSound&&!($('hoMon')?.clientWidth)){if(!R.nb||t<R.nb-5)R.nb=t;if(t>=R.nb){R.nb=t+60/Math.max(25,v.fc);monBeep(v.sat)}}
   h3CamStep(R,dt);if(R.comp)R.comp.render();else R.renderer.render(R.scene,R.camera)}
+
+// Generado por tts/casos_h3.py: pacientes del hospital 3D (además de don Jorge)
+Object.assign(H3D_CASES,{
+  'h-hta':{"pt":"Female_Adult_07","voz":"voz/h-hta/","quien":"Doña Martha","cama":"Consultorio 1","lineas":{"saludo":"Buenos días… me mandaron porque me encontraron la presión alta.","mejor":"Gracias por explicarme; ya entendí qué tengo que hacer."}},
+  'h-tb':{"pt":"Male_Adult_12","voz":"voz/h-tb/","quien":"José Arley","cama":"Cama 6","lineas":{"saludo":"Buenas… vengo por esta tos que no se me quita hace un mes.","mejor":"Gracias… ya me siento más tranquilo."}},
+  'h-depresion':{"pt":"Female_Adult_14","voz":"voz/h-depresion/","quien":"Natalia","cama":"Consultorio 2","lineas":{"saludo":"Hola… es que no duermo, y me siento muy cansada.","mejor":"Gracias por escucharme… me siento un poco más tranquila."}},
+  'h-hpp':{"pt":"Female_Adult_12","voz":"voz/h-hpp/","quien":"Yuliana","cama":"Sala de partos","hv":"nu","lineas":{"saludo":"Me siento muy mareada… estoy sangrando mucho.","mejor":"Ya me siento mejor… gracias."}},
+  'h-ectopico':{"pt":"Female_Adult_02","voz":"voz/h-ectopico/","quien":"Carolina","cama":"Cama 5","lineas":{"saludo":"Ay… me duele mucho la barriga… y me desmayé en el baño.","mejor":"Ya me siento menos mareada… gracias."}},
+  'h-pretermino':{"pt":"Female_Adult_08","voz":"voz/h-pretermino/","quien":"Marcela","cama":"Cama 3","panza":0.85,"lineas":{"saludo":"Tengo la barriga muy dura… y me viene un dolor cada ratico. Tengo miedo por el bebé.","mejor":"Ya casi no siento las contracciones… gracias."}},
+  'h-asma-nino':{"pt":"Male_Child_01","voz":"voz/h-asma-nino/","quien":"Mateo","cama":"Pediatría 1","ac":"Papá","hv":"ac","lineas":{"saludo":"Me… cuesta… respirar.","mejor":"Ya respiro mejor."}},
+  'h-neumotorax':{"pt":"Male_Adult_07","voz":"voz/h-neumotorax/","quien":"Andrés","cama":"Cama 1","lineas":{"saludo":"No… puedo… respirar…","mejor":"Ya puedo respirar… gracias."}},
+  'h-choque-hemo':{"pt":"Male_Adult_02","voz":"voz/h-choque-hemo/","quien":"Luis Fernando","cama":"Cama 1","lineas":{"saludo":"Me duele… la barriga… y la cadera…","mejor":"Ya me siento un poco mejor…"}},
+  'h-apendicitis':{"pt":"Male_Adult_11","voz":"voz/h-apendicitis/","quien":"Felipe","cama":"Cama 5","lineas":{"saludo":"Me duele mucho aquí abajo, a la derecha.","mejor":"Ya me duele menos, gracias."}},
+  'h-epidural':{"pt":"Male_Adult_08","voz":"voz/h-epidural/","quien":"Camilo","cama":"Cama 2","lineas":{"saludo":"Me duele mucho la cabeza… tengo mucho sueño…","mejor":"Ya me siento mejor…"}},
+  'h-ofidico':{"pt":"Male_Adult_04","voz":"voz/h-ofidico/","quien":"Don Aurelio","cama":"Cama 4","lineas":{"saludo":"Ay, el pie… me mordió una mapaná allá en el cultivo.","mejor":"Ya me siento mejor… Dios le pague."}},
+  'h-organofosforado':{"pt":"Male_Adult_01","voz":"voz/h-organofosforado/","quien":"Jhon Fredy","cama":"Cama 3","lineas":{"saludo":"Me siento muy mal… babeo mucho… y no puedo respirar bien.","mejor":"Ya respiro mejor… gracias."}},
+  'h-acetaminofen':{"pt":"Female_Adult_01","voz":"voz/h-acetaminofen/","quien":"Juliana","cama":"Cama 6","lineas":{"saludo":"Tengo náuseas… y me da mucha vergüenza estar aquí.","mejor":"Gracias por no regañarme… me siento más tranquila."}},
+  'h-hiperk':{"pt":"Male_Adult_14","voz":"voz/h-hiperk/","quien":"Don Héctor","cama":"Cama 4","lineas":{"saludo":"Me siento muy débil… y el corazón me late raro.","mejor":"Ya me siento con más fuerza… gracias."}},
+  'h-estatus':{"pt":"Male_Adult_20","voz":"voz/h-estatus/","quien":"Daniel","cama":"Cama 1","ac":"Hermano","hv":"ac","conv":"benzodiacepina","lineas":{"saludo":["ac","¡Ayúdenlo, por favor! No para de convulsionar desde hace un cuarto de hora."],"mejor":["ac","Ya se calmó… gracias a Dios."]}},
+  'h-preeclampsia':{"pt":"Female_Party_02","voz":"voz/h-preeclampsia/","quien":"Daniela","cama":"Cama 3","panza":1,"lineas":{"saludo":"Me duele mucho la cabeza… y veo como lucecitas.","mejor":"Ya me siento un poco mejor… gracias."}},
+  'h-sepsis':{"pt":"Female_Adult_09","voz":"voz/h-sepsis/","quien":"Doña Rosa","cama":"Cama 4","ac":"Hija","hv":"ac","lineas":{"saludo":["ac","Por favor, ayúdenos… mi mamá está muy confundida desde ayer, y tiene mucha fiebre."],"mejor":["ac","Ya la veo más despierta… muchas gracias."]}},
+  'h-cad':{"pt":"Male_Adult_06","voz":"voz/h-cad/","quien":"Santiago","cama":"Cama 5","lineas":{"saludo":"Me siento muy mal… no paro de vomitar, y me cuesta respirar.","mejor":"Ya me siento mejor… gracias."}},
+  'h-acv':{"pt":"Male_Adult_03","voz":"voz/h-acv/","quien":"Don Gustavo","cama":"Cama 2","ac":"Esposa","hv":"ac","lineas":{"saludo":["ac","Ayúdenlo, por favor… de repente dejó de hablar, y no mueve el brazo derecho."],"mejor":["ac","Mire, ya mueve un poquito más el brazo… gracias."]}},
+  'h-anafilaxia':{"pt":"Female_Adult_05","voz":"voz/h-anafilaxia/","quien":"Valeria","cama":"Cama 1","lineas":{"saludo":"Se me cierra la garganta… me pica todo el cuerpo…","mejor":"Ya respiro mejor… qué susto."}},
+  'h-dengue':{"pt":"Female_Adult_11","voz":"voz/h-dengue/","quien":"Laura","cama":"Cama 6","lineas":{"saludo":"Me duele mucho el estómago… y no paro de vomitar.","mejor":"Ya me siento mejor, gracias."}}});
 
 // ===== Juegos Huella =====
 const JU_LIST=[['palabra','🔤','Palabra del día','Adivina el término médico de hoy en 6 intentos.','#4f8a2b'],['triage','🚦','Triage relámpago','Clasifica 10 pacientes de urgencias contra el reloj.','#e4572e'],['pistas','🔍','Diagnóstico en 5 pistas','Mientras menos pistas uses, más puntos ganas.','#7a5cc4'],['vf','⚡','Verdadero o falso','60 segundos de reflejos clínicos. Desliza o toca.','#d9a400'],['parejas','🧩','Parejas','Une fármacos con antídotos, signos con enfermedades y más.','#3fa7d6'],['orden','🪜','Ordena el algoritmo','Pon los pasos del manejo en el orden correcto.','#c2692a']];

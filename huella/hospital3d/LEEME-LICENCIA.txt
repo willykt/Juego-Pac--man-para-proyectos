@@ -1,9 +1,10 @@
 Hospital 3D de Huella · créditos y licencias
 ============================================
 
-Personajes (Male_Adult_05, Medical_Female_01, Medical_Female_02):
+Personajes: Medical_Female_01 y Medical_Female_02 (personal), y como pacientes Male_Adult_01, 02, 03, 04, 05, 06, 07, 08, 11, 12, 14 y 20,
+Female_Adult_01, 02, 05, 07, 08, 09, 11, 12 y 14, Female_Party_02 y Male_Child_01:
 Microsoft Rocketbox Avatar Library — https://github.com/microsoft/Microsoft-Rocketbox
-Adaptados para la web (pose, texturas reducidas y expresiones seleccionadas).
+Adaptados para la web (pose, texturas reducidas, expresiones seleccionadas y, en algunos casos, canas en el pelo).
 
 MIT License
 
