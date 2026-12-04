@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "generado": "2026-12-04T04:08:30.332Z",
+ "generado": "2026-12-04T04:14:22.157Z",
  "total": 2917,
  "conteo": {
   "cg": 108,
@@ -88,167 +88,167 @@
   {
    "archivo": "cg.bin",
    "n": 107,
-   "sha": "b281dfd32e8d4829"
+   "sha": "b737130ed1fdb904"
   },
   {
    "archivo": "cp.bin",
    "n": 101,
-   "sha": "630afd0a37b50a77"
+   "sha": "0fc9d8a8e423c6cd"
   },
   {
    "archivo": "go.bin",
    "n": 126,
-   "sha": "5b2f2d13c052f5b3"
+   "sha": "1e06dbe51520ef18"
   },
   {
    "archivo": "mi.bin",
    "n": 98,
-   "sha": "47792fb9ebfab3d0"
+   "sha": "28490eae54ab6809"
   },
   {
    "archivo": "or.bin",
    "n": 104,
-   "sha": "29268e88ec1ecc2c"
+   "sha": "e5018c917f2ba33f"
   },
   {
    "archivo": "nc.bin",
    "n": 106,
-   "sha": "5f1bd8fc8e14e392"
+   "sha": "4e7a8d14fdc8cf7e"
   },
   {
    "archivo": "tx.bin",
    "n": 101,
-   "sha": "a8a7f54cf0441fd6"
+   "sha": "4b4e75d28c2275cd"
   },
   {
    "archivo": "pe.bin",
    "n": 125,
-   "sha": "c532f44c96e77089"
+   "sha": "c344cc0595447f15"
   },
   {
    "archivo": "of.bin",
    "n": 101,
-   "sha": "aac83821bea54fe1"
+   "sha": "4ca2e9954f77d434"
   },
   {
    "archivo": "de.bin",
    "n": 104,
-   "sha": "32a30637d5f287b1"
+   "sha": "f72ee61cc600db8d"
   },
   {
    "archivo": "ca.bin",
    "n": 97,
-   "sha": "878de44f60debbb0"
+   "sha": "b7a47bc974cf7a46"
   },
   {
    "archivo": "in.bin",
    "n": 104,
-   "sha": "e67217ec90b4084b"
+   "sha": "71613d0a039d6ef9"
   },
   {
    "archivo": "nm.bin",
    "n": 86,
-   "sha": "375de291c6b526fe"
+   "sha": "d05ff31d74a06fd3"
   },
   {
    "archivo": "ga.bin",
    "n": 94,
-   "sha": "255a9c059434f717"
+   "sha": "62201d9f7bede915"
   },
   {
    "archivo": "nf.bin",
    "n": 84,
-   "sha": "81b5c3ea9bead772"
+   "sha": "f0c9d1252c6bb97b"
   },
   {
    "archivo": "en.bin",
    "n": 86,
-   "sha": "2be5110f049a37a7"
+   "sha": "9b37cb3e57ef6081"
   },
   {
    "archivo": "hm.bin",
    "n": 102,
-   "sha": "5dceb6c875f0b83d"
+   "sha": "1787dd3951659b16"
   },
   {
    "archivo": "nr.bin",
    "n": 102,
-   "sha": "9f3400a416b79dbf"
+   "sha": "388b50148070f9c9"
   },
   {
    "archivo": "ur.bin",
    "n": 83,
-   "sha": "14f330b2643f77b6"
+   "sha": "c08e92b41b3599a6"
   },
   {
    "archivo": "re.bin",
    "n": 82,
-   "sha": "c052292ed73038c8"
+   "sha": "960f6cba1467bd49"
   },
   {
    "archivo": "ps.bin",
    "n": 91,
-   "sha": "87dfe002bafc5741"
+   "sha": "327009d7d03ef48f"
   },
   {
    "archivo": "ep.bin",
    "n": 85,
-   "sha": "0f4722be33618ad4"
+   "sha": "5ac385ad4c4eebc2"
   },
   {
    "archivo": "sa.bin",
    "n": 84,
-   "sha": "492d30eff7abc806"
+   "sha": "eb909bf6b296d498"
   },
   {
    "archivo": "an.bin",
    "n": 84,
-   "sha": "73307d2d564ae073"
+   "sha": "ba6c8401bc2485b9"
   },
   {
    "archivo": "ul.bin",
    "n": 82,
-   "sha": "e7058b9cb25c1e9f"
+   "sha": "a7f65d9374fee4b0"
   },
   {
    "archivo": "ot.bin",
    "n": 83,
-   "sha": "cb9fbeddca929390"
+   "sha": "8a8c46e07776f1a1"
   },
   {
    "archivo": "ge.bin",
    "n": 81,
-   "sha": "4148209b9921e303"
+   "sha": "81295e8f86c2fb42"
   },
   {
    "archivo": "fa.bin",
    "n": 84,
-   "sha": "62379d2b9d4c329e"
+   "sha": "be4502db67ef8171"
   },
   {
    "archivo": "fm.bin",
    "n": 86,
-   "sha": "46715ffa8b51c618"
+   "sha": "dab6bbdae9b43918"
   },
   {
    "archivo": "fs.bin",
    "n": 90,
-   "sha": "fa786605d4424a97"
+   "sha": "a995568206e66a05"
   },
   {
    "archivo": "mb.bin",
    "n": 3,
-   "sha": "93bbe8b225df8321"
+   "sha": "c44d7b3dc5a62c53"
   },
   {
    "archivo": "gn.bin",
    "n": 5,
-   "sha": "5fc60dd469f53139"
+   "sha": "444fbfae68d3c9e8"
   },
   {
    "archivo": "et.bin",
    "n": 2,
-   "sha": "93a99e2b10f62fb6"
+   "sha": "d1e6403735d4b616"
   },
   {
    "archivo": "ml.bin",
@@ -258,27 +258,27 @@
   {
    "archivo": "cv.bin",
    "n": 2,
-   "sha": "d6fdd3d7447ef60b"
+   "sha": "f92c96d2381beee7"
   },
   {
    "archivo": "ct.bin",
    "n": 3,
-   "sha": "98f3cf3349067cea"
+   "sha": "1a9d48ea1321f699"
   },
   {
    "archivo": "rx.bin",
    "n": 6,
-   "sha": "d21e74e59a847579"
+   "sha": "9fceab9c30aa84fb"
   },
   {
    "archivo": "pa.bin",
    "n": 5,
-   "sha": "9efa1f128d3e00e8"
+   "sha": "5f616281a28f4e46"
   },
   {
    "archivo": "mf.bin",
    "n": 3,
-   "sha": "f4295e1016ba6f35"
+   "sha": "9345a0468c73762b"
   }
  ],
  "mundo": [
@@ -286,13 +286,13 @@
    "archivo": "cartillas.bin",
    "tipo": "cartillas",
    "n": 42,
-   "sha": "e093415b5ed0e9c1"
+   "sha": "008dcd0c7e4d02d5"
   },
   {
    "archivo": "hospital.bin",
    "tipo": "casos",
    "n": 25,
-   "sha": "8f2213d33cff0c16"
+   "sha": "ab67e4ab39830a21"
   },
   {
    "archivo": "juegos.bin",
