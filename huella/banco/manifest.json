@@ -1,46 +1,46 @@
 {
  "formato": 1,
- "generado": "2026-12-03T22:45:20.691Z",
- "total": 2612,
+ "generado": "2026-12-04T03:54:38.010Z",
+ "total": 2844,
  "conteo": {
-  "cg": 100,
+  "cg": 106,
   "cp": 103,
-  "go": 100,
+  "go": 125,
   "mi": 100,
-  "or": 100,
-  "nc": 100,
-  "tx": 100,
-  "pe": 100,
-  "of": 100,
-  "de": 100,
-  "ca": 80,
-  "in": 80,
-  "nm": 80,
-  "ga": 80,
-  "nf": 80,
-  "en": 80,
-  "hm": 80,
-  "nr": 80,
-  "ur": 80,
-  "re": 80,
-  "ps": 80,
-  "ep": 80,
+  "or": 103,
+  "nc": 108,
+  "tx": 102,
+  "pe": 123,
+  "of": 101,
+  "de": 104,
+  "ca": 95,
+  "in": 99,
+  "nm": 86,
+  "ga": 93,
+  "nf": 84,
+  "en": 85,
+  "hm": 101,
+  "nr": 101,
+  "ur": 82,
+  "re": 83,
+  "ps": 90,
+  "ep": 83,
   "sa": 82,
-  "an": 81,
-  "ul": 80,
-  "ot": 82,
+  "an": 85,
+  "ul": 82,
+  "ot": 84,
   "ge": 81,
-  "fa": 81,
-  "fm": 81,
-  "fs": 81,
-  "mb": 0,
-  "gn": 0,
-  "et": 0,
-  "ml": 0,
-  "cv": 0,
-  "ct": 0,
-  "rx": 0,
-  "pa": 0,
+  "fa": 84,
+  "fm": 84,
+  "fs": 89,
+  "mb": 2,
+  "gn": 3,
+  "et": 1,
+  "ml": 1,
+  "cv": 1,
+  "ct": 1,
+  "rx": 3,
+  "pa": 4,
   "mf": 0
  },
  "embebidas": {
@@ -74,21 +74,21 @@
   "fa": 1,
   "fm": 1,
   "fs": 1,
-  "mb": 0,
-  "gn": 0,
-  "et": 0,
-  "ml": 0,
-  "cv": 0,
+  "mb": 1,
+  "gn": 1,
+  "et": 1,
+  "ml": 1,
+  "cv": 1,
   "ct": 0,
   "rx": 0,
-  "pa": 0,
+  "pa": 1,
   "mf": 0
  },
  "paquetes": [
   {
    "archivo": "cg.bin",
-   "n": 99,
-   "sha": "bb555f04804198b4"
+   "n": 105,
+   "sha": "a4a5094afc43895c"
   },
   {
    "archivo": "cp.bin",
@@ -97,8 +97,8 @@
   },
   {
    "archivo": "go.bin",
-   "n": 99,
-   "sha": "d4a54d8789f5fadd"
+   "n": 124,
+   "sha": "6106911c6764e242"
   },
   {
    "archivo": "mi.bin",
@@ -107,93 +107,93 @@
   },
   {
    "archivo": "or.bin",
-   "n": 99,
-   "sha": "174b0d8caa941dd9"
+   "n": 102,
+   "sha": "209bfa14f6d06fcb"
   },
   {
    "archivo": "nc.bin",
-   "n": 98,
-   "sha": "1ee3ab68ed760490"
+   "n": 106,
+   "sha": "5f1bd8fc8e14e392"
   },
   {
    "archivo": "tx.bin",
-   "n": 97,
-   "sha": "00c843846a62ea11"
+   "n": 99,
+   "sha": "f60ec6d45efd7bf6"
   },
   {
    "archivo": "pe.bin",
-   "n": 99,
-   "sha": "55ef64c691156c3e"
+   "n": 122,
+   "sha": "a2274c6e1057775d"
   },
   {
    "archivo": "of.bin",
-   "n": 99,
-   "sha": "acd7413835cb8ea5"
+   "n": 100,
+   "sha": "6b0556b963fde504"
   },
   {
    "archivo": "de.bin",
-   "n": 99,
-   "sha": "892f4e5e1b7d1fad"
+   "n": 103,
+   "sha": "5c5e8b62e6a8e88f"
   },
   {
    "archivo": "ca.bin",
-   "n": 79,
-   "sha": "51f80b17fcc54137"
+   "n": 94,
+   "sha": "2f76659a830a7ef2"
   },
   {
    "archivo": "in.bin",
-   "n": 79,
-   "sha": "e37effd0a55cacc6"
+   "n": 98,
+   "sha": "60f734121c8b7036"
   },
   {
    "archivo": "nm.bin",
-   "n": 79,
-   "sha": "9890c0e1e1c79bd4"
+   "n": 85,
+   "sha": "da51c2052c4ccab8"
   },
   {
    "archivo": "ga.bin",
-   "n": 79,
-   "sha": "476c36f25bed9a9f"
+   "n": 92,
+   "sha": "b578ca68c3a54e5c"
   },
   {
    "archivo": "nf.bin",
-   "n": 79,
-   "sha": "a9705c28c5e5b468"
+   "n": 83,
+   "sha": "9d152a27d22df788"
   },
   {
    "archivo": "en.bin",
-   "n": 79,
-   "sha": "56899a8a95994665"
+   "n": 84,
+   "sha": "e1b31d94f5ac1192"
   },
   {
    "archivo": "hm.bin",
-   "n": 79,
-   "sha": "642a24db02b01c50"
+   "n": 100,
+   "sha": "6612a1c3f62b8649"
   },
   {
    "archivo": "nr.bin",
-   "n": 79,
-   "sha": "4a9399ab0367533a"
+   "n": 100,
+   "sha": "e92a9116faea331a"
   },
   {
    "archivo": "ur.bin",
-   "n": 79,
-   "sha": "4107a729a25b639f"
+   "n": 81,
+   "sha": "7543937593772b95"
   },
   {
    "archivo": "re.bin",
-   "n": 79,
-   "sha": "d536c40a1eecaf1b"
+   "n": 82,
+   "sha": "c052292ed73038c8"
   },
   {
    "archivo": "ps.bin",
-   "n": 79,
-   "sha": "8e4015d1076bbda5"
+   "n": 89,
+   "sha": "3c0bfdecf0f3a269"
   },
   {
    "archivo": "ep.bin",
-   "n": 79,
-   "sha": "e3668cb990fd0efb"
+   "n": 82,
+   "sha": "6bc56e80538713e8"
   },
   {
    "archivo": "sa.bin",
@@ -202,18 +202,18 @@
   },
   {
    "archivo": "an.bin",
-   "n": 80,
-   "sha": "65e7cfe351acb2bc"
+   "n": 84,
+   "sha": "73307d2d564ae073"
   },
   {
    "archivo": "ul.bin",
-   "n": 79,
-   "sha": "a0c21145af46785d"
+   "n": 81,
+   "sha": "fe0dd266d1f4fb9a"
   },
   {
    "archivo": "ot.bin",
-   "n": 81,
-   "sha": "4f8614f02818deb1"
+   "n": 83,
+   "sha": "cb9fbeddca929390"
   },
   {
    "archivo": "ge.bin",
@@ -222,18 +222,43 @@
   },
   {
    "archivo": "fa.bin",
-   "n": 80,
-   "sha": "e6c128d9612f110a"
+   "n": 83,
+   "sha": "d782c6bc0bdc8b8c"
   },
   {
    "archivo": "fm.bin",
-   "n": 80,
-   "sha": "eed695e869437d47"
+   "n": 83,
+   "sha": "46d8702c9020c837"
   },
   {
    "archivo": "fs.bin",
-   "n": 80,
-   "sha": "4089ab66a53dddda"
+   "n": 88,
+   "sha": "19915367b911a5ae"
+  },
+  {
+   "archivo": "mb.bin",
+   "n": 1,
+   "sha": "24264c0e893ac1c9"
+  },
+  {
+   "archivo": "gn.bin",
+   "n": 2,
+   "sha": "7d0c9a9f11203e56"
+  },
+  {
+   "archivo": "ct.bin",
+   "n": 1,
+   "sha": "0cf752df947ec936"
+  },
+  {
+   "archivo": "rx.bin",
+   "n": 3,
+   "sha": "9acff70fbf939e53"
+  },
+  {
+   "archivo": "pa.bin",
+   "n": 3,
+   "sha": "98d9ef03d73aec05"
   }
  ],
  "mundo": [
