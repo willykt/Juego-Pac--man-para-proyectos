@@ -198,6 +198,24 @@
 .exam-tag{margin-left:6px;background:transparent;letter-spacing:.02em;vertical-align:middle}
 .exam-unal{color:#17784a;border-color:#17784a}.exam-col{color:#9a6a00;border-color:#9a6a00}.exam-mir{color:#b5302a;border-color:#b5302a}.exam-usmle{color:#2950a8;border-color:#2950a8}
 [data-theme=dark] .exam-unal{color:#6fdca5;border-color:#6fdca5}[data-theme=dark] .exam-col{color:#f3c55a;border-color:#f3c55a}[data-theme=dark] .exam-mir{color:#ff8f86;border-color:#ff8f86}[data-theme=dark] .exam-usmle{color:#9bb8ff;border-color:#9bb8ff}
+/* Panel de administración (#panel) */
+html.hlp-lock,html.hlp-lock body{overflow:hidden}
+#hlPanel{position:fixed;inset:0;z-index:2147483000;background:#fbf6ee;color:#1f2a44;display:grid;place-items:center;padding:16px;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
+#hlPanel .hlp-box{width:100%;max-width:400px;background:#fffdf9;border:2px solid #1f2a44;border-radius:18px;padding:22px 20px;box-shadow:3px 4px 0 #1f2a4418;text-align:center}
+#hlPanel .hlp-luna svg{width:84px;height:auto}#hlPanel h2{margin:6px 0 4px;font-size:1.35rem}#hlPanel .hlp-sub{margin:0 0 14px;color:#5b6478}
+#hlPanel form{display:grid;gap:8px;text-align:left}#hlPanel .hlp-lbl{font-weight:800}
+#hlPanel #hlpPass{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #c9bfae;border-radius:10px;background:#fff;color:#1f2a44;width:100%}
+#hlPanel #hlpPass:focus{outline:3px solid #e0487c55;border-color:#e0487c}
+#hlPanel .hlp-chk{display:flex;gap:6px;align-items:center;color:#5b6478;font-size:.92rem}
+#hlPanel #hlpGo{padding:12px;border-radius:999px;border:2px solid #1f2a44;background:#1f2a44;color:#fff;font:inherit;font-weight:800;cursor:pointer}#hlPanel #hlpGo:disabled{opacity:.55;cursor:wait}
+#hlPanel #hlpMsg{min-height:1.4em;margin:2px 0 0;font-weight:600;color:#5b6478}#hlPanel #hlpMsg.hlp-bad{color:#c43d4b}
+#hlPanel .hlp-back{margin-top:12px;background:none;border:0;color:#1f2a44;text-decoration:underline;font:inherit;cursor:pointer}
+#hlPanel .hlp-hide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#hlPanel.hlp-on{display:flex;flex-direction:column;padding:0;place-items:stretch}
+#hlPanel .hlp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#1f2a44;color:#fff}
+#hlPanel .hlp-bar b{font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hlPanel .hlp-bar button{flex:none;padding:7px 14px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+#hlPanel iframe{flex:1;width:100%;border:0;background:#fbf6ee}
 /* ===== Portada interactiva ===== */
 .hl-hero{grid-template-columns:minmax(0,1fr) minmax(0,500px);align-items:start;padding-top:34px}
 .hl-hero-txt{padding-top:18px}
@@ -1807,6 +1825,48 @@ function hlFreeFilter(qs,mode){if(HL.premium)return qs;if(mode==='exam'){hlPaywa
   for(const q of qs){if(F.q.length>=HL_FREE_Q)break;if(seen.has(q.id)||sps.has(q.specialty))continue;F.q.push(q.id);F.sps.push(q.specialty);sps.add(q.specialty);seen.add(q.id);out.push(q)}
   if(!out.length){hlPaywall('free');return null}
   save();const n=hlFreeLeft();setTimeout(()=>toast(n?`Pregunta gratis · te quedan ${n} de ${HL_FREE_Q}`:'Esta es tu última pregunta gratis'),400);return out}
+
+// ===== Panel de administración dentro de la app (#panel) =====
+// panel.bin = administrador cifrado con la frase-contraseña (ver build/hl/make_panel.js). Nada se guarda descifrado.
+const HLP={open:false,fails:0,wait:0};
+const hlPanelNorm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+async function hlPanelDecrypt(pass){
+  if(!window.crypto?.subtle||!window.DecompressionStream)throw Error('este navegador no permite abrir el panel; usa Chrome, Edge o Safari actualizados');
+  const r=await fetch('panel.bin',{cache:'no-cache'});if(!r.ok)throw Error('no encontré el panel en el servidor ('+r.status+')');
+  const u=new Uint8Array(await r.arrayBuffer());if(String.fromCharCode(...u.slice(0,4))!=='HLP1')throw Error('el archivo del panel está dañado');
+  const it=new DataView(u.buffer,u.byteOffset).getUint32(4),salt=u.slice(8,24),iv=u.slice(24,36),ct=u.slice(36);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(hlPanelNorm(pass)),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let gz;try{gz=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct)}catch(e){throw Error('PASS')}
+  return new TextDecoder().decode(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
+function hlPanelClose(){const d=document.getElementById('hlPanel');if(d)d.remove();HLP.open=false;document.documentElement.classList.remove('hlp-lock');
+  if(location.hash==='#panel'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}}
+function hlPanelOpen(){
+  if(HLP.open)return;HLP.open=true;document.documentElement.classList.add('hlp-lock');
+  const d=document.createElement('div');d.id='hlPanel';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Panel de administración');
+  let face='';try{face=lunaSVG({head:true,level:6,mood:'calm'})}catch(e){}
+  d.innerHTML=`<div class="hlp-box"><div class="hlp-luna">${face}</div><h2>Panel de administración</h2><p class="hlp-sub">Escribe tu contraseña para generar códigos y cargar preguntas.</p>
+  <form id="hlpForm" autocomplete="on"><input type="text" name="username" value="administrador-huella" autocomplete="username" class="hlp-hide" tabindex="-1" aria-hidden="true">
+  <label class="hlp-lbl" for="hlpPass">Contraseña</label><input id="hlpPass" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+  <label class="hlp-chk"><input type="checkbox" id="hlpShow"> Mostrar contraseña</label>
+  <button type="submit" id="hlpGo">Entrar</button><p id="hlpMsg" role="status" aria-live="polite"></p></form>
+  <button type="button" class="hlp-back" id="hlpBack">Volver a la app</button></div>`;
+  document.body.appendChild(d);
+  const $p=d.querySelector('#hlpPass'),$m=d.querySelector('#hlpMsg'),$g=d.querySelector('#hlpGo');
+  d.querySelector('#hlpShow').onchange=e=>$p.type=e.target.checked?'text':'password';
+  d.querySelector('#hlpBack').onclick=hlPanelClose;setTimeout(()=>$p.focus(),60);
+  d.querySelector('#hlpForm').onsubmit=async e=>{e.preventDefault();if(Date.now()<HLP.wait||$g.disabled)return;
+    $g.disabled=true;$m.className='';$m.textContent='Abriendo el panel…';
+    try{const html=await hlPanelDecrypt($p.value);HLP.fails=0;$p.value='';hlPanelShow(d,html)}
+    catch(err){HLP.fails++;const w=Math.min(30,2**(HLP.fails-1));HLP.wait=Date.now()+w*1000;$m.className='hlp-bad';
+      $m.textContent=err.message==='PASS'?`Contraseña incorrecta. Espera ${w} s para intentarlo de nuevo.`:'No se pudo abrir el panel: '+err.message;
+      setTimeout(()=>{$g.disabled=false},w*1000)}}}
+function hlPanelShow(d,html){
+  d.classList.add('hlp-on');d.innerHTML=`<div class="hlp-bar"><b>Panel de Huella</b><button type="button" id="hlpClose">Cerrar panel</button></div><iframe id="hlpFrame" title="Panel de administración" allow="clipboard-write"></iframe>`;
+  d.querySelector('#hlpClose').onclick=hlPanelClose;d.querySelector('#hlpFrame').srcdoc=html}
+function hlPanelCheck(){if(location.hash==='#panel')hlPanelOpen();else if(HLP.open)hlPanelClose()}
+window.addEventListener('hashchange',hlPanelCheck);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hlPanelCheck);else hlPanelCheck();
 
 // ===== Portada interactiva de Huella =====
 // Mini simulación con don Jorge (monitor en vivo), recorrido por la app con capturas reales,
